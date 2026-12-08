@@ -1,0 +1,7 @@
+export function phoneScreen(image: string) {
+  return { image, width: 630, height: 1370, presentation: "phone" } as const;
+}
+
+export function searchScreen(tab: "players" | "coaches" | "courts") {
+  return phoneScreen(`/media/tennect-${tab}-search-v2.webp`);
+}

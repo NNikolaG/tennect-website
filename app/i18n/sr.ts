@@ -1,4 +1,17 @@
-import type { SiteContent } from "./types";
+import type { FeatureContent, SiteContent } from "./types";
+
+const coachDiscovery = {
+  eyebrow: "Pretraga trenera",
+  title: "Pronađi trenera i zatraži termin",
+  copy: "Pronađi trenere u blizini, uporedi cene individualnih i grupnih treninga i pošalji zahtev za termin.",
+  alt: "Kartica Treneri u Tennect pretrazi sa profilima i cenama treninga",
+  action: "Istraži pretragu trenera",
+  details: [
+    "Suzi pretragu prema lokaciji, budžetu, nivou igre, formatu treninga i jeziku.",
+    "Otvori profil trenera i pogledaj iskustvo, cene i lokacije treninga.",
+    "Ako je trener objavio slobodne termine, izaberi vreme koje ti odgovara i pošalji zahtev za trening.",
+  ],
+} satisfies FeatureContent;
 
 export const sr: SiteContent = {
   htmlLang: "sr-Latn",
@@ -26,9 +39,7 @@ export const sr: SiteContent = {
     howItWorks: "Kako funkcioniše",
     insideApp: "U aplikaciji",
     faq: "Česta pitanja",
-    downloadLabel: "Preuzmi za",
-    download: "Preuzmi za iOS",
-    downloadAndroid: "Preuzmi za Android",
+    download: "Preuzmi Tennect",
     menu: "Meni",
   },
   hero: {
@@ -50,17 +61,40 @@ export const sr: SiteContent = {
     copy:
       "Tennect spaja sve delove rekreativnog tenisa u jedno jasno iskustvo—od pronalaženja partnera za igru do potvrde konačnog rezultata.",
   },
+  community: {
+    kicker: "Tennect je već na terenu",
+    title: "Zajednica raste, grad po grad.",
+    copy:
+      "Igrači se već povezuju u gradovima širom regiona. Izaberi grad i pogledaj gde je Tennect aktivan.",
+    mapLabel: "Mapa gradova u kojima je Tennect zajednica aktivna",
+    cityListLabel: "Gradovi u kojima je Tennect aktivan",
+    activeCity: "Tennect je prisutan u ovom gradu",
+    cta: "Pronađi igrače u aplikaciji",
+    statLabels: { players: "igrača", cities: "aktivnih gradova", community: "povezana zajednica" },
+    cityNames: {
+      belgrade: "Beograd",
+      noviSad: "Novi Sad",
+      jagodina: "Jagodina",
+      kragujevac: "Kragujevac",
+      nis: "Niš",
+      podgorica: "Podgorica",
+      bar: "Bar",
+      niksic: "Nikšić",
+      banjaLuka: "Banja Luka",
+      sarajevo: "Sarajevo",
+    },
+  },
   featureDialog: {
     kicker: "Tennect funkcija",
     openLabel: "Detalji",
   },
-  features: [
-    {
+  features: {
+    players: {
       eyebrow: "Pretraga igrača",
       title: "Pronađi tenisere u blizini",
       copy:
         "Pretražuj po gradu, nivou igre, omiljenoj podlozi i dostupnosti. Pronađi odgovarajućeg partnera bez beskrajnih grupnih poruka.",
-      alt: "Tennect pretraga lokalnih tenisera i omiljenih podloga",
+      alt: "Kartica Igrači u Tennect pretrazi sa profilima i nivoima igre",
       action: "Istraži pretragu igrača",
       details: [
         "Filtriraj igrače u blizini po gradu, udaljenosti, nivou, omiljenoj podlozi i dostupnosti.",
@@ -68,12 +102,13 @@ export const sr: SiteContent = {
         "Poveži se sa odgovarajućim igračem i brzo pređi od pretrage do pravog meča.",
       ],
     },
-    {
+    coaches: coachDiscovery,
+    courts: {
       eyebrow: "Pronalaženje terena",
       title: "Otkrij teniske terene u blizini",
       copy:
         "Pogledaj terene na mapi, ocene, radno vreme i kontakt podatke, pa izaberi gde će se odigrati sledeći meč.",
-      alt: "Tennect mapa sa teniskim terenima u blizini",
+      alt: "Kartica Tereni u Tennect pretrazi sa listom terena u blizini i pristupom mapi",
       action: "Istraži pronalaženje terena",
       details: [
         "Pregledaj terene u blizini kroz jasnu listu ili ih pronađi direktno na mapi.",
@@ -81,12 +116,12 @@ export const sr: SiteContent = {
         "Sačuvaj omiljene terene i otvori njihovu lokaciju kada je vreme za igru.",
       ],
     },
-    {
+    match: {
       eyebrow: "Dan meča",
       title: "Zakaži, igraj i beleži rezultat",
       copy:
         "Pošalji zahtev za meč ili trening, potvrdi vreme i teren, vodi rezultat i izgradi kompletnu istoriju svoje igre.",
-      alt: "Prikaz potvrđenog teniskog meča u Tennect aplikaciji",
+      alt: "Objava u Tennect vestima: Ethan Collins pobedio je Anu Petrović 6:3, 6:4.",
       action: "Istraži organizaciju meča",
       details: [
         "Pošalji zahtev za meč ili trening sa predlogom vremena, terena i formata.",
@@ -94,7 +129,7 @@ export const sr: SiteContent = {
         "Zabeleži rezultat, potvrdi ishod i gradi statistiku i istoriju svojih mečeva.",
       ],
     },
-  ],
+  },
   steps: {
     kicker: "Od želje za igrom do meč lopte",
     title: "Tri koraka. Bolja teniska rutina.",
@@ -119,16 +154,16 @@ export const sr: SiteContent = {
     kicker: "U aplikaciji Tennect",
     title: "Sve za tvoj tenis u jednoj aplikaciji.",
     swipe: "Prevuci i pogledaj funkcije aplikacije →",
-    items: [
-      {
+    items: {
+      availability: {
         label: "Podesi dostupnost",
-        alt: "Tennect kalendar dostupnosti i omiljene teniske podloge",
+        alt: "Profil igrača u aplikaciji Tennect sa kalendarom dostupnosti i podešavanjem zahteva",
         action: "Istraži dostupnost",
         copy:
-          "Pokaži drugim igračima kada možeš da igraš i koje podloge ti najviše odgovaraju.",
+          "Pokaži drugim igračima kada možeš da igraš i odredi kada mogu da ti pošalju zahtev.",
         details: [
           "Izaberi dane i termine kada si obično dostupan za tenis.",
-          "Dodaj omiljene podloge: šljaku, travu ili tvrdi teren.",
+          "Odredi da li drugi igrači mogu da ti šalju zahteve izvan tvojih izabranih termina.",
           "Promeni dostupnost kad god se promeni tvoja nedeljna rutina.",
         ],
         walkthrough: {
@@ -153,9 +188,9 @@ export const sr: SiteContent = {
           },
         },
       },
-      {
+      matches: {
         label: "Organizuj mečeve",
-        alt: "Predstojeći potvrđeni teniski mečevi u Tennect aplikaciji",
+        alt: "Pregled meča u aplikaciji Tennect sa igračima, vremenom, podlogom i statusom Na čekanju",
         action: "Istraži organizaciju mečeva",
         copy:
           "Drži svaki zahtev, potvrđeni meč i važan detalj meča na jednom mestu.",
@@ -165,7 +200,7 @@ export const sr: SiteContent = {
           "Vrati se završenim mečevima kada želiš da pregledaš svoju istoriju.",
         ],
       },
-      {
+      courts: {
         label: "Pronađi terene",
         alt: "Rezultati pretrage teniskih terena u Tennect aplikaciji",
         action: "Istraži pretragu terena",
@@ -177,7 +212,8 @@ export const sr: SiteContent = {
           "Sačuvaj favorite kako bi proverene terene ponovo pronašao bez muke.",
         ],
       },
-      {
+      coaches: { ...coachDiscovery, label: "Pronađi trenera" },
+      ranking: {
         label: "Napreduj na rang-listi",
         alt: "Globalna rang-lista tenisera u Tennect aplikaciji",
         action: "Istraži rang-liste",
@@ -189,7 +225,7 @@ export const sr: SiteContent = {
           "Potvrđeni rezultati mečeva grade jasniju sliku tvog napretka.",
         ],
       },
-      {
+      news: {
         label: "Prati teniske vesti",
         alt: "Teniske vesti i objave zajednice u Tennect aplikaciji",
         action: "Istraži teniske vesti",
@@ -201,13 +237,13 @@ export const sr: SiteContent = {
           "Lako pređi sa čitanja na povezivanje i organizaciju sledećeg meča.",
         ],
       },
-    ],
+    },
   },
   seo: {
     kicker: "Napravljeno za igrače, ne za gledaoce",
     title: "Pametniji način da igraš više tenisa.",
     copy:
-      "Bilo da tražiš teniskog partnera, teren u blizini, trening ili sledeći takmičarski meč, Tennect povezuje ljude, mesta i tvoj napredak.",
+      "Tennect je aplikacija za tenis koja povezuje igrače, terene, mečeve i tvoj napredak—od pronalaženja partnera do sledećeg takmičarskog meča.",
     keywords: [
       "Pronađi teniske partnere",
       "Otkrij teniske terene",
@@ -219,13 +255,18 @@ export const sr: SiteContent = {
   },
   faq: {
     kicker: "Česta pitanja",
-    title: "Sve pre prvog servisa.",
+    title: "Za igrače i trenere.",
     ask: "Pitaj nas bilo šta",
     items: [
       {
-        question: "Kako da pronađem tenisere u blizini?",
+        question: "Kako da pronađem partnera za tenis u blizini?",
         answer:
           "Tennect omogućava pretragu igrača po lokaciji, nivou igre, omiljenoj podlozi i dostupnosti, pa lakše možeš pronaći odgovarajućeg teniskog partnera u blizini.",
+      },
+      {
+        question: "Kako da pronađem trenera i zatražim trening?",
+        answer:
+          "U pretrazi izaberi „Treneri“. Na profilu pogledaj vrste treninga, cene, lokacije i slobodne termine. Izaberi termin i pošalji zahtev. Trening je potvrđen kada trener prihvati zahtev.",
       },
       {
         question: "Mogu li u aplikaciji Tennect da pronađem teniske terene?",
@@ -238,9 +279,24 @@ export const sr: SiteContent = {
           "Da. Tennect podržava zahteve za meč i trening, zakazivanje, potvrdu meča, vođenje rezultata uživo, potvrdu rezultata, istoriju i statistiku.",
       },
       {
+        question: "Kako da napravim profil trenera?",
+        answer:
+          "Izaberi ulogu trenera pri registraciji ili dodaj trenerski profil iz podešavanja postojećeg naloga. Na profilu možeš da navedeš iskustvo, sertifikate, vrste treninga, terene i cene. Isti nalog može da ima i profil igrača.",
+      },
+      {
+        question: "Kako kao trener podešavam termine i odgovaram na zahteve?",
+        answer:
+          "U Rasporedu odredi radne dane, periode, terene i trajanje termina. Kada igrač zatraži termin, zahtev vidiš u obaveštenjima i rasporedu, gde možeš da ga potvrdiš ili odbiješ.",
+      },
+      {
+        question: "Mogu li da zakažem trening za nekoga ko nema Tennect?",
+        answer:
+          "Da. Upiši ime osobe i ručno zabeleži trening u rasporedu. Ta osoba ne mora da otvori nalog. Igraču koji već koristi Tennect možeš da pošalješ poziv kroz aplikaciju.",
+      },
+      {
         question: "Da li je Tennect samo za napredne igrače?",
         answer:
-          "Ne. Tennect je namenjen svim nivoima. Profili i filteri pomažu početnicima, rekreativcima i takmičarima da pronađu odgovarajuće partnere.",
+          "Ne. Ako tek učiš tenis, možeš da pronađeš trenera za prve treninge. Ako već igraš, filteri ti pomažu da pronađeš partnera koji odgovara tvom nivou.",
       },
       {
         question: "Koje jezike Tennect podržava?",
@@ -250,7 +306,7 @@ export const sr: SiteContent = {
       {
         question: "Da li je Tennect besplatan?",
         answer:
-          "Da. Tennect je besplatan za preuzimanje i omogućava kreiranje profila, pretragu igrača i pronalaženje terena. Tennect Pro otključava slanje zahteva za mečeve i treninge, rang-liste i naprednu statistiku; cena i period pretplate prikazani su u aplikaciji pre kupovine.",
+          "Tennect je besplatan za preuzimanje. Možeš da napraviš profil, tražiš igrače i pronađeš terene. U aplikaciji možeš da vidiš šta uključuju Tennect Pro za igrače i Coach Pro za trenere, kao i cenu i trajanje pretplate pre kupovine.",
       },
       {
         question: "Da li Tennect rezerviše teren?",
@@ -270,11 +326,11 @@ export const sr: SiteContent = {
     ],
   },
   finalCta: {
-    kicker: "Pronađi igrača za meč ili trening",
-    title: "Spreman za sledeći meč?",
+    kicker: "Jedna teniska zajednica",
+    title: "Vidimo se na terenu.",
     copy:
-      "Preuzmi Tennect, pronađi igrače svog nivoa i organizuj sledeći meč.",
-    button: "Preuzmi Tennect za iOS",
+      "Preuzmi Tennect da pronađeš partnera, dogovoriš trening ili vodiš svoj trenerski raspored.",
+    button: "Preuzmi Tennect",
   },
   footer: {
     tagline: "Pronađi pravog partnera za igru.",
@@ -283,34 +339,25 @@ export const sr: SiteContent = {
     terms: "Uslovi",
   },
   metadata: {
-    title: "Tennect — Pronađi tenisere i terene u blizini",
+    title: "Tennect — Aplikacija za tenis, igrače, trenere i terene",
     description:
-      "Pronađi tenisere svog nivoa, otkrij terene u blizini, organizuj mečeve i prati rezultate uz Tennect aplikaciju.",
-    ogTitle: "Tennect — Tvoj sledeći teniski meč počinje ovde.",
+      "Pronađi igrače, trenere i terene u blizini. Organizuj mečeve, zatraži trening ili vodi trenerski profil i raspored u aplikaciji Tennect.",
+    ogTitle: "Tennect — Za teniske igrače i trenere",
     ogDescription:
-      "Pronađi igrače i terene, zakaži mečeve i prati svoj teniski napredak u jednoj aplikaciji.",
+      "Pronađi partnera ili teren, dogovori trening ili predstavi svoj rad igračima.",
     ogAlt: "Tennect — Tvoj sledeći teniski meč počinje ovde",
-    keywords: [
-      "pronađi tenisere",
-      "teniseri u blizini",
-      "teniski partner",
-      "teniski tereni u blizini",
-      "aplikacija za tenis",
-      "teniski mečevi",
-      "teniska zajednica",
-      "praćenje teniskog rezultata",
-    ],
   },
   schema: {
     description:
-      "Aplikacija za tenisku zajednicu koja pomaže u pronalaženju igrača i terena, organizaciji mečeva, vođenju rezultata i praćenju rang-lista i vesti.",
-    features: [
-      "Pronađi tenisere u blizini",
-      "Otkrij obližnje teniske terene",
-      "Zakaži teniske mečeve i treninge",
-      "Prati rezultat uživo i istoriju mečeva",
-      "Uporedi statistiku i rang-liste",
-      "Prati teniske vesti i objave zajednice",
-    ],
+      "Aplikacija za tenis za pronalaženje igrača, trenera i terena, organizovanje mečeva i upravljanje zahtevima za trening.",
+    features: {
+      playerDiscovery: "Pronađi tenisere u blizini",
+      courtDiscovery: "Otkrij obližnje teniske terene",
+      matchOrganization: "Zakaži teniske mečeve i treninge",
+      liveScoring: "Prati rezultat uživo i istoriju mečeva",
+      rankings: "Uporedi statistiku i rang-liste",
+      news: "Prati teniske vesti i objave zajednice",
+      coaches: "Pronađi trenere, pošalji zahtev za trening i upravljaj trenerskim terminima",
+    },
   },
 };

@@ -1,21 +1,18 @@
 import type { MetadataRoute } from "next";
-import { localePaths, locales } from "./i18n";
+import { audiences, getPageAlternates, getPagePath } from "./audience-paths";
+import { locales } from "./i18n";
 import { absoluteUrl } from "./site-url";
 
-const languageAlternates = {
-  en: absoluteUrl(localePaths.en),
-  "sr-Latn": absoluteUrl(localePaths.sr),
-  ru: absoluteUrl(localePaths.ru),
-  "x-default": absoluteUrl(localePaths.en),
-};
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return locales.map((locale) => ({
-    url: absoluteUrl(localePaths[locale]),
-    changeFrequency: "weekly",
-    priority: locale === "en" ? 1 : 0.9,
-    alternates: {
-      languages: languageAlternates,
-    },
-  }));
+  return (["home", ...audiences] as const).flatMap((page) => {
+    const languages = Object.fromEntries(
+      Object.entries(getPageAlternates(page)).map(([key, path]) => [key, absoluteUrl(path)]),
+    );
+    return locales.map((locale) => ({
+      url: absoluteUrl(getPagePath(locale, page)),
+      changeFrequency: "weekly",
+      priority: page === "home" ? (locale === "en" ? 1 : 0.9) : 0.8,
+      alternates: { languages },
+    }));
+  });
 }

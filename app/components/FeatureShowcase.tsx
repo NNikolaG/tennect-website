@@ -2,24 +2,11 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { featureShowcase, type ShowcaseFeatureId } from "../feature-showcase";
 import type { Locale, SiteContent } from "../i18n";
+import { PhoneFrame } from "./PhoneFrame";
 import { ActionIcon } from "./ActionIcon";
 import { ShowcaseDialog } from "./ShowcaseDialog";
-
-const featureMedia = [
-  {
-    image: "/media/tennect-player-search.png",
-    tone: "lime",
-  },
-  {
-    image: "/media/tennect-courts-map.png",
-    tone: "clay",
-  },
-  {
-    image: "/media/tennect-match-preview.png",
-    tone: "cream",
-  },
-] as const;
 
 type FeatureShowcaseProps = {
   features: SiteContent["features"];
@@ -38,21 +25,30 @@ export function FeatureShowcase({
   openLabel,
   sectionLabel,
 }: FeatureShowcaseProps) {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const selectedFeature =
-    selectedIndex === null ? null : features[selectedIndex];
-  const selectedMedia =
-    selectedIndex === null ? null : featureMedia[selectedIndex];
+  const [selectedId, setSelectedId] = useState<ShowcaseFeatureId | null>(null);
+  const selectedIndex = featureShowcase.findIndex(({ id }) => id === selectedId);
+  const selectedMedia = featureShowcase[selectedIndex];
+  const selectedFeature = selectedMedia && features[selectedMedia.id];
 
   return (
     <>
       <section className="feature-grid" aria-label={sectionLabel}>
-        {features.map((feature, index) => {
-          const media = featureMedia[index];
+        {featureShowcase.map((media, index) => {
+          const feature = features[media.id];
+          const preview = (
+            <Image
+              src={media.image}
+              width={media.width}
+              height={media.height}
+              sizes="(max-width: 560px) 265px, (max-width: 1200px) 305px, 250px"
+              alt={feature.alt}
+            />
+          );
           return (
             <article
               className={`feature-card feature-card-${media.tone}`}
-              key={feature.title}
+              key={media.id}
+              data-feature={media.id}
             >
               <button
                 className="feature-card-open"
@@ -61,9 +57,9 @@ export function FeatureShowcase({
                 aria-label={`${openLabel}: ${feature.title}`}
                 data-analytics-event="select_content"
                 data-analytics-content-type="feature_detail"
-                data-analytics-content-id={`feature_${String(index + 1).padStart(2, "0")}`}
+                data-analytics-content-id={media.analyticsId}
                 data-analytics-locale={locale}
-                onClick={() => setSelectedIndex(index)}
+                onClick={() => setSelectedId(media.id)}
               >
                 <span className="feature-card-action">
                   <ActionIcon name="details" />
@@ -76,29 +72,27 @@ export function FeatureShowcase({
               <p className="card-eyebrow">{feature.eyebrow}</p>
               <h3>{feature.title}</h3>
               <p>{feature.copy}</p>
-              <div className="feature-phone">
-                <Image
-                  src={media.image}
-                  width={1260}
-                  height={2736}
-                  alt={feature.alt}
-                />
+              <div className="feature-media" data-presentation={media.presentation}>
+                <PhoneFrame>{preview}</PhoneFrame>
               </div>
             </article>
           );
         })}
       </section>
 
-      {selectedFeature && selectedMedia && selectedIndex !== null ? (
+      {selectedFeature && selectedMedia ? (
         <ShowcaseDialog
+          key={selectedMedia.id}
           closeLabel={closeLabel}
           copy={selectedFeature.copy}
           details={selectedFeature.details}
           image={selectedMedia.image}
           imageAlt={selectedFeature.alt}
+          imageSize={{ width: selectedMedia.width, height: selectedMedia.height }}
+          imagePresentation={selectedMedia.presentation}
           kicker={dialogKicker}
           number={selectedIndex + 1}
-          onClose={() => setSelectedIndex(null)}
+          onClose={() => setSelectedId((id) => id === selectedMedia.id ? null : id)}
           title={selectedFeature.title}
         />
       ) : null}

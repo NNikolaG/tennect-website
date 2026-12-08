@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { getContent, localePaths, type Locale } from "./i18n";
+import { getPageAlternates, getPagePath, type SitePage } from "./audience-paths";
+import { getContent, type Locale } from "./i18n";
+import { audienceContent } from "./i18n/audience-content";
 import { siteUrl } from "./site-url";
 
 const openGraphLocales: Record<Locale, string> = {
@@ -8,37 +10,35 @@ const openGraphLocales: Record<Locale, string> = {
   ru: "ru_RU",
 };
 
-export function buildPageMetadata(locale: Locale): Metadata {
+export function buildPageMetadata(locale: Locale, page: SitePage = "home"): Metadata {
   const content = getContent(locale);
+  const metadata = page === "home" ? content.metadata : audienceContent[locale].pages[page].metadata;
+  const socialTitle = page === "home" ? content.metadata.ogTitle : metadata.title;
+  const socialDescription = page === "home" ? content.metadata.ogDescription : metadata.description;
+  const pathname = getPagePath(locale, page);
   const alternateLocale = Object.entries(openGraphLocales)
     .filter(([key]) => key !== locale)
     .map(([, value]) => value);
 
   return {
     metadataBase: siteUrl,
-    title: content.metadata.title,
-    description: content.metadata.description,
-    keywords: content.metadata.keywords,
+    title: metadata.title,
+    description: metadata.description,
     applicationName: "Tennect",
     authors: [{ name: "Tennect" }],
     category: "sports",
     alternates: {
-      canonical: localePaths[locale],
-      languages: {
-        en: localePaths.en,
-        "sr-Latn": localePaths.sr,
-        ru: localePaths.ru,
-        "x-default": localePaths.en,
-      },
+      canonical: pathname,
+      languages: getPageAlternates(page),
     },
     openGraph: {
       type: "website",
-      title: content.metadata.ogTitle,
-      description: content.metadata.ogDescription,
+      title: socialTitle,
+      description: socialDescription,
       siteName: "Tennect",
       locale: openGraphLocales[locale],
       alternateLocale,
-      url: localePaths[locale],
+      url: pathname,
       images: [
         {
           url: "/og.png",
@@ -50,8 +50,8 @@ export function buildPageMetadata(locale: Locale): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: content.metadata.ogTitle,
-      description: content.metadata.ogDescription,
+      title: socialTitle,
+      description: socialDescription,
       images: ["/og.png"],
     },
   };

@@ -1,14 +1,15 @@
 # Tennect Website
 
-Marketing website for Tennect, a tennis community app for finding nearby
-players and courts, organising matches, tracking results, following rankings,
-and staying connected to tennis news.
+Marketing website for Tennect, a tennis community app for finding players,
+coaches and courts, organising matches, and scheduling tennis lessons.
 
 ## Languages
 
-- English: `/`
-- Serbian: `/sr`
-- Russian: `/ru`
+| Language | Home | For players | For coaches |
+| --- | --- | --- | --- |
+| English | `/` | `/players` | `/coaches` |
+| Serbian | `/sr` | `/sr/igraci` | `/sr/treneri` |
+| Russian | `/ru` | `/ru/igroki` | `/ru/trenery` |
 
 Each language has localized page content, metadata, structured data, FAQ
 content, store badges, and search-engine language alternatives.
@@ -59,7 +60,7 @@ tests/          Server-rendering checks
 
 ## Rendering and SEO
 
-The English, Serbian, and Russian landing pages are statically generated during
+The home, player, and coach pages in all three languages are statically generated during
 `next build`. Search engines receive complete HTML without invoking a server
 function on every page view. The project also includes localized metadata,
 canonical and `hreflang` links, JSON-LD, Open Graph data, `robots.txt`, and a

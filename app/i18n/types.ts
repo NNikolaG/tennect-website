@@ -1,3 +1,10 @@
+import type {
+  CommunityCityId,
+} from "../community-locations";
+import type { ShowcaseFeatureId } from "../feature-showcase";
+import type { GalleryItemId } from "../gallery-showcase";
+import type { LiveProductFeatureId } from "../product-features";
+
 export const locales = ["en", "sr", "ru"] as const;
 
 export type Locale = (typeof locales)[number];
@@ -61,9 +68,7 @@ export type SiteContent = {
     howItWorks: string;
     insideApp: string;
     faq: string;
-    downloadLabel: string;
     download: string;
-    downloadAndroid: string;
     menu: string;
   };
   hero: {
@@ -82,11 +87,22 @@ export type SiteContent = {
     title: string;
     copy: string;
   };
+  community: {
+    kicker: string;
+    title: string;
+    copy: string;
+    mapLabel: string;
+    cityListLabel: string;
+    activeCity: string;
+    cta: string;
+    statLabels: Record<"players" | "cities" | "community", string>;
+    cityNames: Record<CommunityCityId, string>;
+  };
   featureDialog: {
     kicker: string;
     openLabel: string;
   };
-  features: [FeatureContent, FeatureContent, FeatureContent];
+  features: Record<ShowcaseFeatureId, FeatureContent>;
   steps: {
     kicker: string;
     title: string;
@@ -100,13 +116,7 @@ export type SiteContent = {
     kicker: string;
     title: string;
     swipe: string;
-    items: [
-      GalleryContent,
-      GalleryContent,
-      GalleryContent,
-      GalleryContent,
-      GalleryContent,
-    ];
+    items: Record<GalleryItemId, GalleryContent>;
   };
   seo: {
     kicker: string;
@@ -138,10 +148,9 @@ export type SiteContent = {
     ogTitle: string;
     ogDescription: string;
     ogAlt: string;
-    keywords: string[];
   };
   schema: {
     description: string;
-    features: [string, string, string, string, string, string];
+    features: Record<LiveProductFeatureId, string>;
   };
 };

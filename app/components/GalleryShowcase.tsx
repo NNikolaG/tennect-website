@@ -2,16 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { galleryShowcase, type GalleryItemId } from "../gallery-showcase";
 import type { Locale, SiteContent } from "../i18n";
+import { PhoneFrame } from "./PhoneFrame";
 import { ShowcaseDialog } from "./ShowcaseDialog";
-
-const galleryMedia = [
-  "/media/tennect-availability.png",
-  "/media/tennect-upcoming-matches.png",
-  "/media/tennect-court-search.png",
-  "/media/tennect-ranking.png",
-  "/media/tennect-tennis-news.png",
-] as const;
 
 const availabilityWalkthroughImage = "/media/tennect-edit-availability.png";
 const privacySettingsImage = "/media/tennect-privacy-settings.png";
@@ -35,11 +29,10 @@ export function GalleryShowcase({
   slideLabel,
   slideOfLabel,
 }: GalleryShowcaseProps) {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const selectedItem =
-    selectedIndex === null ? null : gallery.items[selectedIndex];
-  const selectedImage =
-    selectedIndex === null ? null : galleryMedia[selectedIndex];
+  const [selectedId, setSelectedId] = useState<GalleryItemId | null>(null);
+  const selectedIndex = galleryShowcase.findIndex(({ id }) => id === selectedId);
+  const selectedMedia = galleryShowcase[selectedIndex];
+  const selectedItem = selectedMedia && gallery.items[selectedMedia.id];
 
   return (
     <section className="app-gallery" id="inside-the-app">
@@ -51,44 +44,53 @@ export function GalleryShowcase({
         <p>{gallery.swipe}</p>
       </div>
       <div className="gallery-track">
-        {gallery.items.map((item, index) => (
-          <figure className="gallery-item" key={item.label}>
-            <button
-              className="gallery-item-open"
-              type="button"
-              aria-haspopup="dialog"
-              aria-label={`${item.action}: ${item.label}`}
-              data-analytics-event="select_content"
-              data-analytics-content-type="gallery_detail"
-              data-analytics-content-id={`gallery_${String(index + 1).padStart(2, "0")}`}
-              data-analytics-locale={locale}
-              onClick={() => setSelectedIndex(index)}
-            />
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <div className="gallery-phone">
-              <Image
-                src={galleryMedia[index]}
-                width={1260}
-                height={2736}
-                alt={item.alt}
+        {galleryShowcase.map((media, index) => {
+          const item = gallery.items[media.id];
+          return (
+            <figure className="gallery-item" data-gallery-item={media.id} key={media.id}>
+              <button
+                className="gallery-item-open"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`${item.action}: ${item.label}`}
+                data-analytics-event="select_content"
+                data-analytics-content-type="gallery_detail"
+                data-analytics-content-id={media.analyticsId}
+                data-analytics-locale={locale}
+                onClick={() => setSelectedId(media.id)}
               />
-            </div>
-            <figcaption>{item.label}</figcaption>
-          </figure>
-        ))}
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div className="gallery-phone">
+                <PhoneFrame>
+                  <Image
+                    src={media.image}
+                    width={media.width}
+                    height={media.height}
+                    sizes="(max-width: 430px) 58vw, 240px"
+                    alt={item.alt}
+                  />
+                </PhoneFrame>
+              </div>
+              <figcaption>{item.label}</figcaption>
+            </figure>
+          );
+        })}
       </div>
 
-      {selectedItem && selectedImage && selectedIndex !== null ? (
+      {selectedItem && selectedMedia ? (
         <ShowcaseDialog
+          key={selectedMedia.id}
           closeLabel={closeLabel}
           copy={selectedItem.copy}
           details={selectedItem.details}
-          image={selectedImage}
+          image={selectedMedia.image}
           imageAlt={selectedItem.alt}
+          imagePresentation={selectedItem.walkthrough ? undefined : "screen"}
+          imageSize={{ width: selectedMedia.width, height: selectedMedia.height }}
           kicker={gallery.kicker}
           number={selectedIndex + 1}
           nextSlideLabel={nextSlideLabel}
-          onClose={() => setSelectedIndex(null)}
+          onClose={() => setSelectedId((id) => id === selectedMedia.id ? null : id)}
           previousSlideLabel={previousSlideLabel}
           slideLabel={slideLabel}
           slideOfLabel={slideOfLabel}

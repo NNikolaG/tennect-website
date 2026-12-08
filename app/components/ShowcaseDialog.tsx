@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { PhoneFrame } from "./PhoneFrame";
 import {
   type KeyboardEvent,
   type MouseEvent,
@@ -29,6 +30,8 @@ type ShowcaseDialogProps = {
   details: readonly string[];
   image: string;
   imageAlt: string;
+  imageSize?: { width: number; height: number };
+  imagePresentation?: "phone" | "screen";
   kicker: string;
   nextSlideLabel?: string;
   number: number;
@@ -48,6 +51,8 @@ export function ShowcaseDialog({
   details,
   image,
   imageAlt,
+  imageSize,
+  imagePresentation = "phone",
   kicker,
   nextSlideLabel = "",
   number,
@@ -79,12 +84,24 @@ export function ShowcaseDialog({
         alt: imageAlt,
         copy,
         details,
-        height: 2736,
+        height: imageSize?.height ?? 2736,
         image,
         options: null,
         title,
-        width: 1260,
+        width: imageSize?.width ?? 1260,
       };
+
+  const preview = (
+    <Image
+      src={activeContent.image}
+      width={activeContent.width}
+      height={activeContent.height}
+      alt={activeContent.alt}
+      sizes="(max-width: 800px) 70vw, 340px"
+      priority={activeSlide > 0}
+    />
+  );
+  const presentation = walkthroughSlide ? "phone" : imagePresentation;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -199,14 +216,8 @@ export function ShowcaseDialog({
               ))}
             </ul>
           </div>
-          <div className="showcase-dialog-phone">
-            <Image
-              src={activeContent.image}
-              width={activeContent.width}
-              height={activeContent.height}
-              alt={activeContent.alt}
-              priority={activeSlide > 0}
-            />
+          <div className="showcase-dialog-phone" data-presentation={presentation}>
+            <PhoneFrame>{preview}</PhoneFrame>
           </div>
         </div>
       </div>

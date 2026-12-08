@@ -1,8 +1,14 @@
 import { notFound } from "next/navigation";
-import { getContent, isLocalizedLocale } from "../../i18n";
+import { getContent, isLocalizedLocale, localizedLocales } from "../../i18n";
 import { sharedMetadata, SiteDocument } from "../../site-document";
 
 export const metadata = sharedMetadata;
+
+export function generateStaticParams() {
+  return localizedLocales.map((locale) => ({ locale }));
+}
+
+export const dynamicParams = false;
 
 type LocalizedLayoutProps = Readonly<{
   children: React.ReactNode;

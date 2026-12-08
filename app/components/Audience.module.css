@@ -1,0 +1,211 @@
+.header :global(.desktop-nav a[aria-current="page"]) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.header :global(.mobile-menu a[aria-current="page"]) {
+  background: var(--cream);
+  border-radius: 8px;
+}
+
+.footer nav { flex-wrap: wrap; }
+
+.hero {
+  --hero-gap: clamp(26px, 4.5vw, 74px);
+  background: var(--clay-dark);
+  border-radius: 34px;
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  margin: 0 24px;
+  min-height: 570px;
+  overflow: hidden;
+}
+
+.hero[data-audience="coaches"] { background: var(--forest-deep); }
+.hero[data-audience="players"] { background: var(--clay); }
+
+.heroCopy {
+  align-self: center;
+  padding: clamp(44px, 6vw, 100px) 0 clamp(44px, 6vw, 100px) var(--hero-gap);
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  align-items: center;
+  display: flex;
+  font-size: .875rem;
+  font-weight: 800;
+  gap: 10px;
+  letter-spacing: .12em;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  background: var(--lime);
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.hero h1 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: .99;
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.hero h1 { font-size: clamp(3rem, 6.1vw, 7.25rem); }
+.heroTitleLines span { display: block; }
+
+.lead {
+  font-size: clamp(1rem, 1.5vw, 1.23rem);
+  line-height: 1.65;
+  margin: 24px 0 0;
+  max-width: 42ch;
+}
+
+.roleLinks,
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.roleLink {
+  background: var(--lime);
+  border-radius: 20px;
+  color: var(--ink);
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  min-height: 92px;
+  padding: 14px 18px;
+}
+
+.roleLink[data-role="coaches"] { background: var(--cream); }
+
+.roleLink strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.roleLink > span { font-size: .875rem; line-height: 1.5; }
+.roleLink:hover strong, .textLink:hover { text-decoration-thickness: 2px; }
+.roleLink:hover strong { text-decoration-line: underline; text-underline-offset: 4px; }
+.roleLink:focus-visible, .textLink:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+.heroActions { align-items: center; gap: 16px 22px; }
+.textLink {
+  align-content: center;
+  font-size: .875rem;
+  font-weight: 750;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.heroArt {
+  align-items: end;
+  display: flex;
+  isolation: isolate;
+  justify-content: center;
+  min-width: 0;
+  padding: 42px clamp(14px, 3vw, 46px) 0;
+  position: relative;
+}
+
+.court {
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 50%;
+  bottom: -30%;
+  height: clamp(370px, 51vw, 770px);
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: clamp(370px, 51vw, 770px);
+  z-index: -1;
+}
+
+.court::before, .court::after {
+  background: rgb(255 255 255 / 18%);
+  content: "";
+  position: absolute;
+}
+
+.court::before { inset: 0 auto 0 50%; width: 1px; }
+.court::after { height: 1px; inset: 50% 0 auto; }
+
+.heroArt .screen {
+  box-shadow: 0 18px 50px rgb(0 0 0 / 26%);
+  transform: translateY(15%);
+  width: min(76%, 280px);
+}
+
+.hero[data-audience="home"] .heroArt .screen { width: min(47%, 244px); }
+.hero[data-audience="home"] .heroArt .screen:nth-child(2) {
+  transform: translate(7%, 16%) rotate(-7deg);
+}
+.hero[data-audience="home"] .heroArt .screen:nth-child(3) {
+  transform: translate(-2%, 30%) rotate(7deg);
+}
+
+
+.storeLinks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.otherRole {
+  align-items: center;
+  background: var(--cream);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: center;
+  padding: 26px 20px;
+}
+.otherRole p { font-weight: 700; margin: 0; }
+.otherRole :global(.button-dark) { margin-top: 0; }
+
+@media (min-width: 801px) {
+  .hero[data-title-layout="lines"] {
+    grid-template-columns: minmax(0, min(72%, 82rem)) minmax(0, 1fr);
+  }
+  .hero[data-title-layout="lines"] .heroArt { padding-inline: clamp(12px, 1.4vw, 30px); }
+  .hero[data-title-layout="lines"] .heroArt .screen { width: min(82%, 280px); }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    border-radius: 26px;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 10px;
+    min-height: auto;
+  }
+  .heroCopy { padding: 42px clamp(20px, 5vw, 46px) 16px; }
+  .hero h1 { font-size: clamp(2.35rem, 8.4vw, 4.8rem); }
+  .heroArt { max-height: 410px; padding-top: 4px; }
+  .heroArt .screen { width: min(51%, 265px); }
+  .hero[data-audience="home"] .heroArt .screen { width: min(44%, 215px); }
+}
+
+@media (max-width: 500px) {
+  .heroTitleLines span { display: inline; }
+}
+
+@media (max-width: 390px) {
+  .roleLinks { gap: 8px; }
+  .roleLink { flex-basis: 100%; min-height: 66px; }
+}
