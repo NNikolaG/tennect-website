@@ -2,17 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
+import { escapeHtml, withoutScripts } from "./html.mjs";
 
 const variants = [
   ["en", "/players", "Next instruction"],
   ["sr", "/sr/igraci", "Sledeće uputstvo"],
   ["ru", "/ru/igroki", "Следующая инструкция"],
 ];
-
-function escapeHtml(text) {
-  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" };
-  return text.replace(/[&<>"']/g, (character) => entities[character]);
-}
 
 async function localizedContent(locale) {
   const source = await readFile(new URL(`../app/i18n/${locale}.ts`, import.meta.url), "utf8");
@@ -28,7 +24,7 @@ export function registerGalleryDescriptionTests(htmlFor) {
     test(`shows short ${locale} gallery descriptions without a duplicate guide`, async () => {
       const [html, content] = await Promise.all([htmlFor(path), localizedContent(locale)]);
       // Serialized client props are not visible HTML content.
-      const readable = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+      const readable = withoutScripts(html);
       const gallery = readable.match(/<section class="app-gallery"[^>]*>(.*?)<\/section>/s)?.[1];
       assert.ok(gallery);
       assert.equal((gallery.match(/class="gallery-description"/g) ?? []).length, 6);

@@ -4,7 +4,14 @@ import { getContent, type Locale } from "./i18n";
 import { audienceContent } from "./i18n/audience-content";
 import { tennisGuidesContent } from "./i18n/tennis-guides";
 import { isGuideId } from "./tennis-guides";
-import { siteUrl } from "./site-url";
+import { absoluteUrl, siteUrl } from "./site-url";
+
+export const tennectOrganization = {
+  "@type": "Organization",
+  name: "Tennect",
+  url: absoluteUrl("/"),
+  logo: absoluteUrl("/media/tennect-icon.png"),
+} as const;
 
 const openGraphLocales: Record<Locale, string> = {
   en: "en_US",
@@ -37,7 +44,7 @@ export function buildPageMetadata(locale: Locale, page: SitePage = "home"): Meta
     title: metadata.title,
     description: metadata.description,
     applicationName: "Tennect",
-    authors: [{ name: "Tennect" }],
+    authors: [{ name: tennectOrganization.name }],
     category: "sports",
     alternates: {
       canonical: pathname,

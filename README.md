@@ -79,6 +79,9 @@ Localized routes are defined in `app/audience-paths.ts`; translations live in
 `app/i18n/tennis-guides-*.ts`, and screenshot mappings in `app/tennis-guides.ts`.
 Language switching keeps visitors on the same topic. Existing feature cards and
 gallery dialogs remain intact; the full guides are not duplicated on audience pages.
+Each guide renders JSON-LD for its article and the two visible breadcrumbs.
+The structured data uses the same localized titles, descriptions, screenshots,
+and paths as the site. Tests check all twelve guides in the initial HTML.
 
 ## Deployment
 

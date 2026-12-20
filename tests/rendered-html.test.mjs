@@ -6,6 +6,7 @@ import test, { after, before } from "node:test";
 import { fileURLToPath } from "node:url";
 import { assertSmartDownloads } from "./download-links.mjs";
 import { registerGalleryDescriptionTests } from "./gallery-descriptions.mjs";
+import { readJsonLd } from "./html.mjs";
 import { registerTennisGuideTests } from "./tennis-guides.mjs";
 
 const projectRoot = new URL("../", import.meta.url);
@@ -174,8 +175,7 @@ test("answers player and coach questions in every localized FAQ", async () => {
   for (const [path, heading, ...questions] of variants) {
     const html = await htmlFor(path);
     const faq = html.match(/<section class="faq" id="faq">(.*?)<\/section>/s)?.[1];
-    const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, json]) => JSON.parse(json));
-    const structured = schemas.find((schema) => schema["@type"] === "FAQPage");
+    const structured = readJsonLd(html).find((schema) => schema["@type"] === "FAQPage");
     assert.ok(faq?.includes(`<h2>${heading}</h2>`) && faq.includes("Coach Pro"), path);
     for (const question of questions) assert.ok(faq.includes(question) && structured?.mainEntity.some((entry) => entry.name === question), path);
   }

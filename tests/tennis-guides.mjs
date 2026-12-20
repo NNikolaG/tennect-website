@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { assertSmartDownloads } from "./download-links.mjs";
+import { escapeHtml, readJsonLd, withoutScripts } from "./html.mjs";
 
 const locales = [
   { code: "en", lang: "en", prefix: "", players: "/players", coaches: "/coaches" },
@@ -35,15 +36,51 @@ const topics = [
   },
 ];
 const route = (topic, index) => `${locales[index].prefix}/${topic.slugs[index]}`;
-const withoutScripts = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
 const count = (html, pattern) => (html.match(pattern) ?? []).length;
+
+function assertGuideSchemas(schemas, html, topic, locale, origin, path) {
+  const url = origin + path;
+  function schemaFor(type) {
+    const matches = schemas.filter((entry) => entry["@type"] === type);
+    assert.equal(matches.length, 1, `${path}: expected one ${type} script`);
+    assert.equal(matches[0]["@context"], "https://schema.org");
+    return matches[0];
+  }
+
+  const article = schemaFor("Article");
+  assert.equal(article.url, url);
+  assert.equal(article.mainEntityOfPage, url);
+  assert.equal(article.inLanguage, locale.lang);
+  assert.equal(escapeHtml(article.headline), html.match(/<h1>([^<]+)<\/h1>/)?.[1]);
+  assert.equal(escapeHtml(article.description), html.match(/<meta name="description" content="([^"]+)"/)?.[1]);
+  assert.deepEqual(article.image, topic.screens.map((image) => `${origin}/media/${image}`));
+  for (const organization of [article.author, article.publisher]) {
+    assert.equal(organization["@type"], "Organization");
+    assert.equal(organization.name, "Tennect");
+    assert.equal(organization.url, `${origin}/`);
+  }
+
+  const trail = schemaFor("BreadcrumbList").itemListElement;
+  assert.equal(trail.length, 2);
+  const parent = locale[topic.audience];
+  const labels = html.match(/<ol><li><a href="([^"]+)">([^<]+)<\/a><\/li><li aria-current="page">([^<]+)<\/li><\/ol>/);
+  assert.equal(labels?.[1], parent, `${path}: visible breadcrumb parent`);
+  for (const [i, item] of trail.entries()) {
+    assert.equal(item["@type"], "ListItem");
+    assert.equal(item.position, i + 1);
+    assert.equal(item.item, i === 0 ? origin + parent : url);
+    assert.equal(escapeHtml(item.name), labels[i + 2]);
+  }
+}
 
 export function registerTennisGuideTests({ htmlFor, render, origin }) {
   for (const [index, locale] of locales.entries()) {
     for (const topic of topics) {
       test(`renders the ${topic.id} guide and original screens without JavaScript in ${locale.code}`, async () => {
         const path = route(topic, index);
-        const html = withoutScripts(await htmlFor(path));
+        const source = await htmlFor(path);
+        const html = withoutScripts(source);
+        assertGuideSchemas(readJsonLd(source), html, topic, locale, origin, path);
         assert.ok(html.includes(`<html lang="${locale.lang}"`));
         assert.equal(count(html, /<h1\b/g), 1);
         assert.ok(html.includes(`<h1>${topic.titles[index]}</h1>`));
@@ -99,6 +136,15 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
       assert.equal(new Set(descriptions).size, 4, "each intent has a unique description");
     });
   }
+
+  test("keeps guide metadata off home and audience pages", async () => {
+    for (const locale of locales) {
+      for (const path of [locale.prefix || "/", locale.players, locale.coaches]) {
+        const schemas = readJsonLd(await htmlFor(path));
+        assert.ok(!schemas.some((schema) => ["Article", "BreadcrumbList"].includes(schema["@type"])), path);
+      }
+    }
+  });
 
   test("keeps descriptions and gallery headings distinct on each page", async () => {
     const sitemap = await (await render("/sitemap.xml")).text();

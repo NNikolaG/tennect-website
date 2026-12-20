@@ -2,6 +2,7 @@ import { appStoreUrl, googlePlayUrl, smartDownloadUrl } from "../download-links"
 import { getContent, localePaths, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { getSeoFeatureList } from "../product-features";
+import { tennectOrganization } from "../seo";
 import { showCommunityMap } from "../site-visibility";
 import { absoluteUrl } from "../site-url";
 import { ActionIcon } from "./ActionIcon";
@@ -10,20 +11,16 @@ import { AudienceHero } from "./AudienceHero";
 import { CommunityMap } from "./CommunityMap";
 import { FinalDownload } from "./FinalDownload";
 import { SiteChrome } from "./SiteChrome";
+import { StructuredData } from "./StructuredData";
 
 const globalIdentitySchemas = [
   {
-    "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Tennect",
-    url: absoluteUrl("/"),
+    name: tennectOrganization.name,
+    url: tennectOrganization.url,
   },
   {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Tennect",
-    url: absoluteUrl("/"),
-    logo: absoluteUrl("/media/tennect-icon.png"),
+    ...tennectOrganization,
     email: "tennect@outlook.com",
   },
 ];
@@ -34,7 +31,6 @@ export function TennectHome({ locale }: { locale: Locale }) {
     `Tennect — ${content.faq.ask}`,
   )}`;
   const softwareSchema = {
-    "@context": "https://schema.org",
     "@type": "MobileApplication",
     name: "Tennect",
     applicationCategory: "SportsApplication",
@@ -52,7 +48,6 @@ export function TennectHome({ locale }: { locale: Locale }) {
     },
   };
   const faqSchema = {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     inLanguage: content.htmlLang,
     mainEntity: content.faq.items.map((faq) => ({
@@ -69,13 +64,7 @@ export function TennectHome({ locale }: { locale: Locale }) {
 
   return (
     <SiteChrome locale={locale} page="home">
-      {structuredData.map((schema) => (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-          key={schema["@type"]}
-        />
-      ))}
+      <StructuredData schemas={structuredData} />
       <AudienceHero locale={locale} page="home" />
       {showCommunityMap && (
         <CommunityMap content={content.community} downloadUrl={smartDownloadUrl} locale={locale} />

@@ -3,12 +3,15 @@ import { getPagePath } from "../audience-paths";
 import { getContent, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { tennisGuidesContent } from "../i18n/tennis-guides";
+import { tennectOrganization } from "../seo";
+import { absoluteUrl } from "../site-url";
 import { guideTopics, type GuideId } from "../tennis-guides";
 import type { phoneScreen } from "../showcase-media";
 import { FinalDownload } from "./FinalDownload";
 import { GuideCards } from "./GuideCards";
 import { PhoneFrame } from "./PhoneFrame";
 import { DownloadLink, SiteChrome } from "./SiteChrome";
+import { StructuredData } from "./StructuredData";
 import styles from "./TennisGuide.module.css";
 
 function GuideScreen({ screen, alt, caption, preload = false, id }: {
@@ -34,13 +37,34 @@ export function TennisGuide({ locale, guide }: { locale: Locale; guide: GuideId 
   const copy = guides[guide];
   const topic = guideTopics[guide];
   const parent = getPagePath(locale, topic.audience);
-  const download = getContent(locale).nav.download;
+  const parentLabel = audienceContent[locale].pages[topic.audience].label;
+  const { htmlLang, nav: { download } } = getContent(locale);
+  const url = absoluteUrl(getPagePath(locale, guide));
+  const article = {
+    "@type": "Article",
+    url,
+    mainEntityOfPage: url,
+    inLanguage: htmlLang,
+    headline: copy.title,
+    description: copy.summary,
+    image: [topic.hero, ...topic.screens].map(({ image }) => absoluteUrl(image)),
+    author: tennectOrganization,
+    publisher: tennectOrganization,
+  };
+  const breadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: parentLabel, item: absoluteUrl(parent) },
+      { "@type": "ListItem", position: 2, name: copy.label, item: url },
+    ],
+  };
   return (
     <SiteChrome locale={locale} page={guide}>
+      <StructuredData schemas={[article, breadcrumbs]} />
       <article className={styles.guide} data-tennis-guide={guide} data-tone={topic.tone}>
         <nav className={styles.breadcrumb} aria-label={common.breadcrumb}>
           <ol>
-            <li><a href={parent}>{audienceContent[locale].pages[topic.audience].label}</a></li>
+            <li><a href={parent}>{parentLabel}</a></li>
             <li aria-current="page">{copy.label}</li>
           </ol>
         </nav>
