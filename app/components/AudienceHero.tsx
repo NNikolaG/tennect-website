@@ -2,6 +2,7 @@ import Image from "next/image";
 import { audiences, getPagePath, type Audience } from "../audience-paths";
 import { getContent, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
+import { heroImageProps } from "../showcase-media";
 import { DownloadLink } from "./SiteChrome";
 import { PhoneFrame } from "./PhoneFrame";
 import styles from "./Audience.module.css";
@@ -20,7 +21,7 @@ export function AppScreen({ screen, alt, sizes, preload = false }: {
         height={1370}
         alt={alt}
         sizes={sizes}
-        preload={preload}
+        {...(preload && heroImageProps)}
       />
     </PhoneFrame>
   );
@@ -32,6 +33,9 @@ export function AudienceHero({ locale, page }: { locale: Locale; page: "home" | 
   const homeLabel = getContent(locale).hero.eyebrow;
   const title = role?.title ?? home.title;
   const hasTitleLines = typeof title !== "string";
+  const screenSizes = page === "home"
+    ? "(max-width: 520px) 38vw, (max-width: 800px) 200px, (max-width: 1240px) 18vw, 227px"
+    : "(max-width: 560px) 43vw, (max-width: 800px) 246px, 260px";
 
   return (
     <section className={styles.hero} data-audience={page} data-title-layout={hasTitleLines ? "lines" : undefined} aria-labelledby="hero-title">
@@ -77,7 +81,7 @@ export function AudienceHero({ locale, page }: { locale: Locale; page: "home" | 
           <AppScreen
             screen="players-search"
             alt={pages.players.previewAlt}
-            sizes={page === "home" ? "(max-width: 600px) 145px, 244px" : "(max-width: 600px) 182px, 265px"}
+            sizes={screenSizes}
             preload
           />
         )}
@@ -85,7 +89,7 @@ export function AudienceHero({ locale, page }: { locale: Locale; page: "home" | 
           <AppScreen
             screen="coach-profile"
             alt={pages.coaches.previewAlt}
-            sizes={page === "home" ? "(max-width: 600px) 145px, 244px" : "(max-width: 600px) 182px, 265px"}
+            sizes={screenSizes}
             preload={page === "coaches"}
           />
         )}

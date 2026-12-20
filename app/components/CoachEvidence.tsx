@@ -24,8 +24,7 @@ export function CoachEvidence({ section, copy }: {
                   src={coachCaptures[id]}
                   width={756}
                   height={1644}
-                  sizes="(max-width: 430px) 43vw, 228px"
-                  unoptimized={section === "media"}
+                  sizes="auto, (max-width: 430px) 43vw, 195px"
                   alt=""
                 />
               </PhoneFrame>

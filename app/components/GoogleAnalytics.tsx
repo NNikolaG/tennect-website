@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { analyticsClick, analyticsPage } from "../analytics";
 import { getPrivacyPolicyUrl } from "../legal-links";
 
 const measurementId =
@@ -90,6 +91,7 @@ function loadGoogleTag() {
     const script = document.createElement("script");
     script.id = googleTagScriptId;
     script.async = true;
+    script.referrerPolicy = "no-referrer";
     script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
     script.addEventListener(
       "error",
@@ -105,17 +107,12 @@ function loadGoogleTag() {
   }
 }
 
-export function trackAnalyticsEvent(
-  eventName: string,
-  parameters: Record<string, string>,
-) {
-  if (
-    typeof window === "undefined" ||
-    readConsentChoice() !== "granted"
-  ) {
-    return;
+function sendTag(...args: GtagArguments) {
+  try {
+    window.gtag?.(...args);
+  } catch {
+    // A blocked or unavailable Analytics provider must not interrupt the site.
   }
-  window.gtag?.("event", eventName, parameters);
 }
 
 export function GoogleAnalytics({ lang }: { lang: string }) {
@@ -129,11 +126,24 @@ export function GoogleAnalytics({ lang }: { lang: string }) {
     () => true,
     () => false,
   );
-  const copy = consentCopy[localeKey(lang)];
+  const locale = localeKey(lang);
+  const copy = consentCopy[locale];
   const privacyHref = getPrivacyPolicyUrl(lang);
 
   useEffect(() => {
-    if (choice !== "granted") return;
+    if (choice !== "granted") {
+      if (window.tennectAnalyticsInitialized) {
+        sendTag("consent", "update", consentParams("denied"));
+      }
+      return;
+    }
+    const page = analyticsPage(
+      locale,
+      document.querySelector<HTMLElement>("[data-analytics-page]")?.dataset,
+      document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? "",
+      document.referrer,
+    );
+    if (!page) return;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag =
@@ -144,53 +154,35 @@ export function GoogleAnalytics({ lang }: { lang: string }) {
         // eslint-disable-next-line prefer-rest-params
         window.dataLayer?.push(arguments);
       };
-    loadGoogleTag();
-
     if (window.tennectAnalyticsInitialized) {
-      window.gtag("consent", "update", consentParams("granted"));
-      return;
+      sendTag("consent", "update", consentParams("granted"));
+    } else {
+      sendTag("consent", "default", consentParams("granted"));
+      sendTag("js", new Date());
+      sendTag("config", measurementId, {
+        ...page,
+        anonymize_ip: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        send_page_view: true,
+      });
+      window.tennectAnalyticsInitialized = true;
+      loadGoogleTag();
     }
 
-    window.tennectAnalyticsInitialized = true;
-    window.gtag("consent", "default", consentParams("granted"));
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, {
-      anonymize_ip: true,
-      send_page_view: true,
-    });
-  }, [choice]);
-
-  useEffect(() => {
-    function handleTrackedClick(event: MouseEvent) {
+    const handleTrackedClick = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
       const target = event.target.closest<HTMLElement>(
         "[data-analytics-event]",
       );
-      if (!target?.dataset.analyticsEvent) return;
-
-      const parameters: Record<string, string> = {};
-      const parameterMap = {
-        analyticsContentType: "content_type",
-        analyticsContentId: "content_id",
-        analyticsPlacement: "placement",
-        analyticsLocale: "locale",
-        analyticsStore: "store",
-      } as const;
-
-      for (const [datasetKey, parameterName] of Object.entries(parameterMap)) {
-        const value = target.dataset[datasetKey];
-        if (value) parameters[parameterName] = value;
-      }
-
-      if (target instanceof HTMLAnchorElement) {
-        parameters.link_url = target.href;
-      }
-      trackAnalyticsEvent(target.dataset.analyticsEvent, parameters);
-    }
+      if (!target?.dataset.analyticsEvent || readConsentChoice() !== "granted") return;
+      const href = target instanceof HTMLAnchorElement ? target.href : undefined;
+      sendTag("event", target.dataset.analyticsEvent, analyticsClick(page, target.dataset, href));
+    };
 
     document.addEventListener("click", handleTrackedClick);
     return () => document.removeEventListener("click", handleTrackedClick);
-  }, []);
+  }, [choice, locale]);
 
   function saveChoice(nextChoice: ConsentChoice) {
     try {
@@ -199,7 +191,6 @@ export function GoogleAnalytics({ lang }: { lang: string }) {
       // Keep the choice in memory when browser storage is unavailable.
     }
     window.tennectAnalyticsConsent = nextChoice;
-    window.gtag?.("consent", "update", consentParams(nextChoice));
     window.dispatchEvent(new Event(consentChangeEvent));
   }
 

@@ -18,7 +18,9 @@ export function GuideCards({ locale, audience, exclude }: {
       <div className={styles.cards}>
         {ids.map((id) => (
           <a className={styles.guideCard} href={getPagePath(locale, id)} key={id}
-            data-guide-link={id} data-tone={guideTopics[id].tone}>
+            data-guide-link={id} data-tone={guideTopics[id].tone}
+            data-analytics-event="select_content" data-analytics-content-type="guide"
+            data-analytics-content-id={id} data-analytics-placement={exclude ? "related_guides" : "guide_library"}>
             <p className={styles.cardKicker}>{guides[id].label}</p>
             <h3>{guides[id].title}</h3>
             <p>{guides[id].summary}</p>

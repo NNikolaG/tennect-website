@@ -40,7 +40,9 @@ export function FeatureShowcase({
               src={media.image}
               width={media.width}
               height={media.height}
-              sizes="(max-width: 560px) 265px, (max-width: 1200px) 305px, 250px"
+              sizes={media.presentation === "screen"
+                ? "auto, (max-width: 1215px) 158px, (max-width: 1430px) 13vw, 186px"
+                : "auto, (max-width: 1200px) 246px, (max-width: 1500px) 15vw, 246px"}
               alt={feature.alt}
             />
           );

@@ -343,9 +343,9 @@ export const sr: SiteContent = {
     terms: "Uslovi",
   },
   metadata: {
-    title: "Tennect — Aplikacija za tenis, igrače, trenere i terene",
+    title: "Aplikacija za tenis: igrači, treneri i tereni | Tennect",
     description:
-      "Pronađi igrače, trenere i terene u blizini. Organizuj mečeve, zatraži trening ili vodi trenerski profil i raspored u aplikaciji Tennect.",
+      "Pronađi igrače, trenere i terene u blizini. Dogovori meč ili zatraži čas tenisa. Kao trener, vodi raspored i primaj zahteve za trening na Tennectu.",
     ogTitle: "Tennect — Za teniske igrače i trenere",
     ogDescription:
       "Pronađi partnera ili teren, dogovori trening ili predstavi svoj rad igračima.",

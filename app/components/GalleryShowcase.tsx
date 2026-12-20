@@ -66,7 +66,7 @@ export function GalleryShowcase({
                     src={media.image}
                     width={media.width}
                     height={media.height}
-                    sizes="(max-width: 430px) 58vw, 240px"
+                    sizes="auto, (max-width: 430px) 54vw, 223px"
                     alt={item.alt}
                   />
                 </PhoneFrame>

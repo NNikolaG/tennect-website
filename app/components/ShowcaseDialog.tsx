@@ -96,7 +96,7 @@ export function ShowcaseDialog({
       height={activeContent.height}
       alt={activeContent.alt}
       sizes="(max-width: 800px) 70vw, 340px"
-      priority={activeSlide > 0}
+      loading="eager"
     />
   );
 

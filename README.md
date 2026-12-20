@@ -108,5 +108,15 @@ production Measurement ID is `G-L434P285VX`; it can be overridden with:
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-L434P285VX
 ```
 
-The site tracks page views after consent, feature and gallery detail openings
-with `select_content`, and App Store actions with `app_download_click`.
+After consent, the site tracks page views, audience/feature/gallery/guide selections
+(`select_content`), and clicks to the smart link or a store (`app_download_click`).
+Page and click events include the canonical path, `locale`, `site_page` (including
+the guide ID), and `content_group` (home, players or coaches). Only the origin of
+the referring site is passed; query strings and fragments are omitted.
+
+In the matching GA4 property, mark `app_download_click` as a key event. Register
+`site_page`, `locale`, `placement`, and `store` as event-scoped custom dimensions
+for breakdowns. Filter by Session default channel group = Organic Search and
+compare sessions with a download click against all sessions by landing page.
+This measures intent, not installations. Report first opens separately using
+`first_open` from the mobile app streams; a web click cannot confirm an install.

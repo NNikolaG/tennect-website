@@ -24,6 +24,8 @@ export function FinalDownload({ locale, copy, showStores = false }: {
         src="/media/tennis-ball-illustrated.png"
         width={1254}
         height={1254}
+        sizes="(max-width: 1280px) 128px, (max-width: 1500px) 10vw, 150px"
+        fetchPriority="low"
         alt=""
       />
       <p className="eyebrow">{copy.kicker}</p>
@@ -46,7 +48,14 @@ export function FinalDownload({ locale, copy, showStores = false }: {
               data-analytics-store={store.id}
               key={store.id}
             >
-              <Image src={store.image} width={store.width} height={store.height} alt={store.alt} />
+              <Image
+                src={store.image}
+                width={store.width}
+                height={store.height}
+                alt={store.alt}
+                sizes={store.id === "google_play" ? "(max-width: 430px) 149px, 176px" : undefined}
+                fetchPriority="low"
+              />
             </a>
           ))}
         </div>

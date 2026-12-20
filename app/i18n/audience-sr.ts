@@ -21,7 +21,10 @@ export const srAudience = {
       explore: "Pogledaj funkcije za igrače",
       previewAlt: "Ekran za pretragu igrača u aplikaciji Tennect",
       cta: { kicker: "Za igrače", title: "Spreman za sledeći meč?", copy: "Pronađi igrače i trenere, podeli kada možeš da igraš i izađi na teren.", button: "Preuzmi Tennect" },
-      metadata: { title: "Tennect za igrače — Partneri za tenis, treneri i tereni", description: "Pronađi partnere i terene u blizini, pogledaj profile trenera, pošalji zahtev za trening i organizuj mečeve u aplikaciji Tennect." },
+      metadata: {
+        title: "Pronađi partnera za tenis u blizini | Tennect",
+        description: "Na Tennectu pronađi sparing partnera svog nivoa, uporedi slobodne termine i izaberi teren. Dogovori meč i sačuvaj rezultat.",
+      },
     },
     coaches: {
       label: "Treneri",
@@ -31,7 +34,10 @@ export const srAudience = {
       explore: "Pogledaj funkcije za trenere",
       previewAlt: "Profil trenera u aplikaciji Tennect sa cenama treninga, lokacijama i sertifikatima",
       cta: { kicker: "Za trenere", title: "Olakšaj igračima da te pronađu.", copy: "Preuzmi Tennect i napravi trenerski profil u aplikaciji.", button: "Preuzmi Tennect" },
-      metadata: { title: "Tennect za trenere — Trenerski profil, termini i rezervacije", description: "Napravi profil teniskog trenera, prikaži cene i slobodne termine, i upravljaj zahtevima za trening u aplikaciji Tennect." },
+      metadata: {
+        title: "Aplikacija za teniske trenere: termini i zahtevi | Tennect",
+        description: "Pojednostavi zakazivanje treninga na Tennectu. Objavi cene i slobodne termine, odgovaraj na zahteve igrača i vodi raspored individualnih i grupnih treninga.",
+      },
     },
   },
 } satisfies AudienceContent;

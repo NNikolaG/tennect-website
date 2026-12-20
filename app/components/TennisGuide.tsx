@@ -6,7 +6,7 @@ import { tennisGuidesContent } from "../i18n/tennis-guides";
 import { tennectOrganization } from "../seo";
 import { absoluteUrl } from "../site-url";
 import { guideTopics, type GuideId } from "../tennis-guides";
-import type { phoneScreen } from "../showcase-media";
+import { heroImageProps, type phoneScreen } from "../showcase-media";
 import { FinalDownload } from "./FinalDownload";
 import { GuideCards } from "./GuideCards";
 import { PhoneFrame } from "./PhoneFrame";
@@ -25,7 +25,7 @@ function GuideScreen({ screen, alt, caption, preload = false, id }: {
     <figure className={styles.screen} id={id}>
       <PhoneFrame>
         <Image src={screen.image} width={screen.width} height={screen.height}
-          alt={alt} sizes="(max-width: 600px) 230px, 260px" preload={preload} />
+          alt={alt} sizes="(max-width: 600px) 214px, 242px" {...(preload && heroImageProps)} />
       </PhoneFrame>
       <figcaption>{caption}</figcaption>
     </figure>

@@ -36,7 +36,7 @@ export const srTennisGuides = {
     findCoach: {
       title: "Kako izabrati teniskog trenera",
       label: "Izbor trenera",
-      summary: "Izaberi teniskog trenera prema nivou igre, iskustvu, lokaciji i budžetu. Uporedi profile, formate treninga i uslove na Tennectu.",
+      summary: "Zanimaju te časovi tenisa za početnike? Proveri s kim trener radi, gde drži treninge i da li cena uključuje teren.",
       lead: "Najvažnije je da trener odgovara tvom cilju: prvi udarci, sigurniji servis ili napredak u igri. Na Tennectu uporedi ono što treneri nude pre nego što zatražiš termin.",
       steps: [
         { title: "Odredi šta želiš da vežbaš", copy: "Razmisli o svom nivou, cilju i vremenu koje možeš da izdvojiš. U Pretrazi izaberi Treneri i suzi izbor prema lokaciji, budžetu, nivou igrača i jeziku." },
@@ -61,7 +61,7 @@ export const srTennisGuides = {
     firstLesson: {
       title: "Kako zakazati prvi trening preko Tennecta",
       label: "Prvi trening",
-      summary: "Zakaži prvi trening preko Tennecta: otvori termine trenera, izaberi vreme i format, pošalji zahtev i sačekaj potvrdu.",
+      summary: "Izaberi slobodan termin za prvi čas tenisa na Tennectu. Proveri cenu i lokaciju, pošalji zahtev i sačekaj potvrdu trenera.",
       lead: "Već si izabrao trenera? Sledeći korak je zahtev za konkretan termin. Evo šta treba da proveriš pre slanja i kako znaš da je trening dogovoren.",
       steps: [
         { title: "Otvori profil izabranog trenera", copy: "Prijavi se i koristi aktivan profil igrača, ne prikaz trenera. U Pretrazi otvori Treneri, pronađi izabrani profil i proveri cenu, format i lokaciju treninga." },
@@ -86,7 +86,7 @@ export const srTennisGuides = {
     coachSchedule: {
       title: "Kako trener organizuje termine i zahteve za trening",
       label: "Raspored trenera",
-      summary: "Organizuj radne dane, periode i zahteve za trening u Tennectu. Potvrdi termine, pozovi igrače ili ručno upiši osobe bez aplikacije.",
+      summary: "Podesi raspored treninga na Tennectu. Izaberi radne dane i trajanje termina, potvrdi zahteve i upiši igrače koji nemaju aplikaciju.",
       lead: "Objavi vreme kada radiš i vodi zahteve i dogovorene treninge u istom rasporedu. Igrači vide ponuđene termine, a ti odlučuješ koje zahteve prihvataš.",
       steps: [
         { title: "Uključi radne dane", copy: "Na trenerskom profilu otvori Raspored i dodirni Edit (Uredi) pored Radni dani. Izaberi dan i uključi Radni dan. Dani kada ne radiš ne nude termine igračima." },

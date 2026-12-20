@@ -6,6 +6,7 @@ import { getContent, locales, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { getPrivacyPolicyUrl } from "../legal-links";
 import { showCommunityMap } from "../site-visibility";
+import { guideTopics, isGuideId } from "../tennis-guides";
 import { ActionIcon } from "./ActionIcon";
 import styles from "./Audience.module.css";
 
@@ -114,7 +115,13 @@ export function SiteChrome({ children, locale, page }: {
         </div>
       </header>
 
-      <main id="top">{children}</main>
+      <main
+        id="top"
+        data-analytics-page={page}
+        data-analytics-audience={isGuideId(page) ? guideTopics[page].audience : page}
+      >
+        {children}
+      </main>
 
       <footer className={styles.footer}>
         <Brand href={home} label={content.aria.home} footer />

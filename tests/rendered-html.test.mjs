@@ -4,9 +4,11 @@ import { access, readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import test, { after, before } from "node:test";
 import { fileURLToPath } from "node:url";
+import { registerAnalyticsTests } from "./analytics.mjs";
 import { assertSmartDownloads } from "./download-links.mjs";
 import { registerGalleryDescriptionTests } from "./gallery-descriptions.mjs";
 import { readJsonLd } from "./html.mjs";
+import { registerPageDeliveryTests } from "./page-delivery.mjs";
 import { registerTennisGuideTests } from "./tennis-guides.mjs";
 
 const projectRoot = new URL("../", import.meta.url);
@@ -97,7 +99,7 @@ test("renders the English Tennect landing page", async () => {
   assert.match(html, /<html lang="en"/);
   assert.match(
     html,
-    /<title>Tennect — Find Tennis Players, Coaches &amp; Courts Near You<\/title>/,
+    /<title>Tennis App to Find Players, Coaches &amp; Courts \| Tennect<\/title>/,
   );
   assert.match(
     html,
@@ -133,7 +135,7 @@ test("renders Serbian and Russian localized routes", async () => {
   assert.match(serbian, /<html lang="sr-Latn"/);
   assert.match(
     serbian,
-    /<title>Tennect — Aplikacija za tenis, igrače, trenere i terene<\/title>/,
+    /<title>Aplikacija za tenis: igrači, treneri i tereni \| Tennect<\/title>/,
   );
   assert.match(serbian, /Pronađi igrače, trenere i terene u blizini/);
   assert.match(serbian, /Kako da pronađem partnera za tenis u blizini\?/);
@@ -466,6 +468,8 @@ test("shows the refreshed gallery and a localized coach-search card", async () =
   }));
 });
 
+registerAnalyticsTests(htmlFor);
+registerPageDeliveryTests({ htmlFor, render });
 registerGalleryDescriptionTests(htmlFor);
 registerTennisGuideTests({ htmlFor, render, origin: expectedSiteOrigin });
 
@@ -498,7 +502,7 @@ test("renders analytics markers for feature and download interactions", async ()
 
   assert.equal(
     (players.match(/data-analytics-event="select_content"/g) ?? []).length,
-    10,
+    13,
   );
   for (const id of ["feature_01", "feature_02", "feature_03", "feature_coach_search"]) {
     assert.ok(players.includes(`data-analytics-content-id="${id}"`));

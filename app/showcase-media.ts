@@ -1,3 +1,5 @@
+export const heroImageProps = { loading: "eager", fetchPriority: "high" } as const;
+
 export function phoneScreen(image: string) {
   return { image, width: 630, height: 1370, presentation: "phone" } as const;
 }

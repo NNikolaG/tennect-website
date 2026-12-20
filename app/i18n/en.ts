@@ -344,9 +344,9 @@ export const en: SiteContent = {
     terms: "Terms",
   },
   metadata: {
-    title: "Tennect — Find Tennis Players, Coaches & Courts Near You",
+    title: "Tennis App to Find Players, Coaches & Courts | Tennect",
     description:
-      "Find tennis players, coaches and courts near you. Organise matches, request lessons or manage your coach profile and schedule in Tennect.",
+      "Find tennis players, coaches and courts near you. Arrange a match or request a lesson. Coaches can manage their schedules and bookings in Tennect.",
     ogTitle: "Tennect — For tennis players and coaches",
     ogDescription:
       "Find a partner or court, arrange a lesson, or bring your coaching to more players.",

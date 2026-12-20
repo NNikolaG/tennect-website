@@ -36,7 +36,7 @@ export const enTennisGuides = {
     findCoach: {
       title: "How to choose a tennis coach",
       label: "Choose a coach",
-      summary: "Choose a tennis coach for your playing level, goals, location and budget. Compare profiles, training formats and lesson details on Tennect.",
+      summary: "Looking for beginner tennis lessons? Check each coach’s experience, compare private and group lesson prices and ask whether court fees are included.",
       lead: "Choose a coach for your goals: your first strokes, a more reliable serve or better match play. Compare what coaches offer on Tennect before requesting a time.",
       steps: [
         { title: "Decide what you want to work on", copy: "Think about your level, goals and the time you can commit. In Search, choose Coaches and filter by location, budget, player level and language." },
@@ -61,7 +61,7 @@ export const enTennisGuides = {
     firstLesson: {
       title: "How to book your first tennis lesson with Tennect",
       label: "Your first lesson",
-      summary: "Book your first lesson with Tennect: open a coach’s available times, choose a slot and format, send a request and await confirmation.",
+      summary: "Pick a time for your first tennis lesson in Tennect. Check the court and price, send your request and wait for your coach to confirm.",
       lead: "Already chosen a coach? Your next step is a request for a specific time. Here is what to check before sending it and how to know your session is confirmed.",
       steps: [
         { title: "Open your chosen coach’s profile", copy: "Sign in and use an active player profile in player mode, not coach mode. In Search, choose Coaches, find the profile and review the lesson price, format and location." },
@@ -86,7 +86,7 @@ export const enTennisGuides = {
     coachSchedule: {
       title: "How coaches manage availability and lesson requests",
       label: "Your coaching schedule",
-      summary: "Manage working days, available times and lesson requests in Tennect. Confirm requests, invite players or manually add people without the app.",
+      summary: "Set your coaching schedule in Tennect. Choose working days and lesson lengths, respond to requests and add bookings for players without the app.",
       lead: "Publish when you work and keep requests and agreed sessions in one schedule. Players see the times you offer, while you decide which requests to accept.",
       steps: [
         { title: "Enable your working days", copy: "On your coach profile, open Schedule and tap Edit beside Working days. Select a day and enable it as a working day. Days you do not work do not offer slots to players." },

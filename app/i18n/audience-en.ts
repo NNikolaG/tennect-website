@@ -21,7 +21,10 @@ export const enAudience = {
       explore: "Explore player features",
       previewAlt: "The Tennect app’s player search screen",
       cta: { kicker: "For players", title: "Ready for your next match?", copy: "Find players and coaches, share when you’re free, and get back on court.", button: "Download Tennect" },
-      metadata: { title: "Tennis for Players — Find Partners, Coaches & Courts | Tennect", description: "Find tennis partners and courts near you, explore coach profiles, request lessons and organise matches with Tennect." },
+      metadata: {
+        title: "Find a Tennis Partner Near You | Tennect",
+        description: "Find a hitting partner at your level on Tennect. Compare availability, choose a nearby court, arrange a match and keep score as you play.",
+      },
     },
     coaches: {
       label: "Coaches",
@@ -31,7 +34,10 @@ export const enAudience = {
       explore: "Explore coach features",
       previewAlt: "Tennect coach profile showing lesson prices, locations and certifications",
       cta: { kicker: "For coaches", title: "Make it easier for players to find you.", copy: "Download Tennect and create your coach profile in the app.", button: "Download Tennect" },
-      metadata: { title: "Tennect for Tennis Coaches — Profile, Schedule & Bookings", description: "Create a tennis coach profile, publish your lesson prices and availability, and manage training requests with Tennect." },
+      metadata: {
+        title: "Scheduling App for Tennis Coaches | Tennect",
+        description: "Publish your rates and available times on Tennect. Manage private and group tennis lessons, respond to booking requests and add players without the app.",
+      },
     },
   },
 } satisfies AudienceContent;
