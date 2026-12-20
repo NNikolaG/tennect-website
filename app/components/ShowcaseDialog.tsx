@@ -31,7 +31,6 @@ type ShowcaseDialogProps = {
   image: string;
   imageAlt: string;
   imageSize?: { width: number; height: number };
-  imagePresentation?: "phone" | "screen";
   kicker: string;
   nextSlideLabel?: string;
   number: number;
@@ -52,7 +51,6 @@ export function ShowcaseDialog({
   image,
   imageAlt,
   imageSize,
-  imagePresentation = "phone",
   kicker,
   nextSlideLabel = "",
   number,
@@ -101,7 +99,6 @@ export function ShowcaseDialog({
       priority={activeSlide > 0}
     />
   );
-  const presentation = walkthroughSlide ? "phone" : imagePresentation;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -216,7 +213,7 @@ export function ShowcaseDialog({
               ))}
             </ul>
           </div>
-          <div className="showcase-dialog-phone" data-presentation={presentation}>
+          <div className="showcase-dialog-phone">
             <PhoneFrame>{preview}</PhoneFrame>
           </div>
         </div>

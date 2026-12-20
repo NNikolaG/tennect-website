@@ -5,7 +5,7 @@ coaches and courts, organising matches, and scheduling tennis lessons.
 
 ## Languages
 
-| Language | Home | For players | For coaches |
+| Language | Home | Players | Coaches |
 | --- | --- | --- | --- |
 | English | `/` | `/players` | `/coaches` |
 | Serbian | `/sr` | `/sr/igraci` | `/sr/treneri` |
@@ -60,11 +60,25 @@ tests/          Server-rendering checks
 
 ## Rendering and SEO
 
-The home, player, and coach pages in all three languages are statically generated during
+The home, player, coach, and four guide pages in all three languages (21 pages) are statically generated during
 `next build`. Search engines receive complete HTML without invoking a server
 function on every page view. The project also includes localized metadata,
 canonical and `hreflang` links, JSON-LD, Open Graph data, `robots.txt`, and a
 localized sitemap.
+
+Four concise guides use original iOS screenshots and a shared server-rendered layout:
+
+- Finding a tennis partner at your level (`/find-tennis-partner`).
+- Choosing a tennis coach (`/find-tennis-coach`, preserving the original guide URL).
+- Booking your first lesson (`/book-first-tennis-lesson`).
+- Managing coaching availability and requests (`/manage-tennis-coaching`).
+
+The player page links to the first three guides; the coach page links to the fourth.
+Each guide links to its relevant feature, the other guides, and the app download.
+Localized routes are defined in `app/audience-paths.ts`; translations live in
+`app/i18n/tennis-guides-*.ts`, and screenshot mappings in `app/tennis-guides.ts`.
+Language switching keeps visitors on the same topic. Existing feature cards and
+gallery dialogs remain intact; the full guides are not duplicated on audience pages.
 
 ## Deployment
 

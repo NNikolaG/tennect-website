@@ -64,10 +64,6 @@ footer nav a:focus-visible::after { transform: scaleX(1);
 }
 .mobile-menu { display: none;
 }
-.phone-frame { background: #101413; border: clamp(4px, .51vw, 7px) solid #101413; border-radius: clamp(20px, 2.4vw, 36px); box-shadow: 0 0 0 1px rgb(255 255 255 / 20%), 0 17px 36px rgb(8 39 31 / 20%); display: block; max-width: 100%; overflow: hidden;
-}
-.phone-frame img { display: block; height: auto; width: 100%;
-}
 .eyebrow,
 .section-kicker,
 .card-eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
@@ -218,11 +214,15 @@ footer nav a:focus-visible::after { transform: scaleX(1);
 .gallery-item-open:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px;
 }
 .gallery-item > span,
-.gallery-item figcaption { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+.gallery-item-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
 }
-.gallery-phone { aspect-ratio: 61 / 100; filter: drop-shadow(0 18px 24px rgba(8, 39, 31, 0.16)); margin: 24px auto -10px; overflow: hidden; padding: 1px; width: 82%;
+.gallery-phone { aspect-ratio: 61 / 100; filter: drop-shadow(0 18px 24px rgba(8, 39, 31, 0.16)); margin: 24px auto -10px; overflow: hidden; padding: 1px 4px; width: 82%;
 }
-.gallery-item figcaption { background: var(--ink); border-radius: 999px 999px 0 0; color: white; display: grid; margin: auto auto 0; min-height: 54px; padding: 14px 10px; place-items: center; position: relative; text-align: center; width: 88%;
+.gallery-item figcaption { margin: 0; position: relative; text-align: center;
+}
+.gallery-item-title { background: var(--ink); border-radius: 999px 999px 0 0; color: white; display: grid; margin: 0 auto; min-height: 54px; padding: 14px 10px; place-items: center; width: 88%;
+}
+.gallery-description { font-size: 0.875rem; line-height: 1.65; margin: 16px 0 24px; overflow-wrap: anywhere;
 }
 .showcase-dialog { background: var(--paper); border: 0; border-radius: 28px; box-shadow: 0 32px 90px rgba(4, 22, 17, 0.36); color: var(--ink); inset: auto; left: 50%; margin: 0; max-height: min(720px, calc(100dvh - 64px)); max-width: 900px; overflow: auto; overscroll-behavior: contain; padding: 0; position: fixed; top: 50%; transform: translate(-50%, -50%); width: calc(100vw - 48px);
 }
@@ -237,7 +237,7 @@ footer nav a:focus-visible::after { transform: scaleX(1);
 .showcase-dialog-close:hover,
 .showcase-dialog-close:focus-visible { background: var(--clay);
 }
-.showcase-dialog-copy { align-self: center; padding: 62px clamp(32px, 5vw, 62px);
+.showcase-dialog-copy { align-self: center; min-width: 0; overflow-wrap: anywhere; padding: 62px clamp(32px, 5vw, 62px);
 }
 .showcase-dialog-copy h2 { font-family: var(--font-display), sans-serif; font-size: clamp(3.2rem, 5.5vw, 5.7rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1; margin: 0 0 24px; text-transform: uppercase;
 }
@@ -251,25 +251,21 @@ footer nav a:focus-visible::after { transform: scaleX(1);
 }
 .showcase-dialog-copy li::before { background: var(--lime); border: 2px solid var(--ink); border-radius: 50%; content: ""; height: 11px; left: 2px; position: absolute; top: 22px; width: 11px;
 }
-.showcase-dialog-phone { align-items: flex-end; background: var(--lime); display: flex; justify-content: center; overflow: hidden; padding: 58px 38px 0;
+.showcase-dialog-phone { align-items: center; background: var(--lime); display: flex; justify-content: center; min-width: 0; padding: 40px 24px;
 }
-.showcase-dialog-phone .phone-frame { transform: translateY(112px); width: min(100%, 300px);
+.showcase-dialog-phone .phone-frame { width: min(100%, 242px, max(125px, (100dvh - 120px) / 2.1));
 }
-.showcase-dialog-phone[data-presentation="screen"] { align-items: center; max-height: none; padding: 32px 24px;
+.showcase-dialog-with-walkthrough { --panel-height: min(680px, 100dvh - 64px); --phone-top: 52px; --phone-bottom: 88px; max-width: 1050px; overflow: hidden;
 }
-.showcase-dialog-phone[data-presentation="screen"] .phone-frame { transform: none; width: min(100%, 226px);
-}
-.showcase-dialog-with-walkthrough { max-width: 1050px; overflow: hidden;
-}
-.showcase-dialog-with-walkthrough .showcase-dialog-panel { height: min(680px, calc(100dvh - 64px)); min-height: 0;
+.showcase-dialog-with-walkthrough .showcase-dialog-panel { height: var(--panel-height); min-height: 0;
 }
 .showcase-dialog-with-walkthrough .showcase-dialog-slide { grid-template-columns: 1.05fr 0.95fr; height: 100%; min-height: 0; touch-action: pan-y;
 }
 .showcase-dialog-with-walkthrough .showcase-dialog-copy { align-self: stretch; overflow-y: auto; padding-bottom: 100px; padding-top: 62px;
 }
-.showcase-dialog-with-walkthrough .showcase-dialog-phone { align-items: center; padding: 52px 38px 88px;
+.showcase-dialog-with-walkthrough .showcase-dialog-phone { padding: var(--phone-top) 32px var(--phone-bottom);
 }
-.showcase-dialog-with-walkthrough .showcase-dialog-phone .phone-frame { transform: none; width: min(100%, 235px);
+.showcase-dialog-with-walkthrough .showcase-dialog-phone .phone-frame { width: min(100%, var(--phone-width, 235px), (var(--panel-height) - var(--phone-top) - var(--phone-bottom)) / 2.1);
 }
 .showcase-dialog-walkthrough-title { font-size: clamp(2.8rem, 4.8vw, 4.8rem) !important;
 }
@@ -417,9 +413,9 @@ footer nav { display: flex; gap: 24px;
   }
   .showcase-dialog { border-radius: 24px; max-height: calc(100dvh - 32px); width: calc(100vw - 24px);
   }
-  .showcase-dialog-slide { grid-template-columns: 1fr;
+  .showcase-dialog-slide { grid-template-columns: minmax(0, 1fr);
   }
-  .showcase-dialog-with-walkthrough .showcase-dialog-panel { height: calc(100dvh - 32px);
+  .showcase-dialog-with-walkthrough { --panel-height: calc(100dvh - 32px); --phone-top: 30px; --phone-width: 215px;
   }
   .showcase-dialog-with-walkthrough .showcase-dialog-slide { display: block; height: 100%; overflow-y: auto;
   }
@@ -427,15 +423,7 @@ footer nav { display: flex; gap: 24px;
   }
   .showcase-dialog-copy h2 { font-size: clamp(3rem, 13vw, 4.5rem);
   }
-  .showcase-dialog-phone { max-height: 360px; padding: 38px 42px 0;
-  }
-  .showcase-dialog-phone .phone-frame { transform: translateY(82px); width: min(100%, 245px);
-  }
   .showcase-dialog-with-walkthrough .showcase-dialog-copy { overflow: visible; padding-bottom: 40px; padding-top: 70px;
-  }
-  .showcase-dialog-with-walkthrough .showcase-dialog-phone { height: 440px; max-height: none; padding: 30px 32px 80px;
-  }
-  .showcase-dialog-with-walkthrough .showcase-dialog-phone .phone-frame { width: min(100%, 158px);
   }
   .steps { padding: 90px 24px;
   }
@@ -463,6 +451,13 @@ footer nav { display: flex; gap: 24px;
   }
   .footer-copyright { justify-self: start;
   }
+}
+@media (min-width: 801px) and (max-height: 560px) {
+  .showcase-dialog-with-walkthrough { --phone-top: 14px; --phone-bottom: 14px; }
+}
+@media (max-width: 380px) {
+  .showcase-dialog-copy h2 { font-size: 11.5vw; }
+  .showcase-dialog-with-walkthrough { --phone-top: 74px; }
 }
 @media (max-width: 560px) {
   .feature-grid { grid-template-columns: minmax(0, 1fr);

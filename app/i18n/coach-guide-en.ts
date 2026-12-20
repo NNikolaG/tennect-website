@@ -5,7 +5,13 @@ export const enCoachGuide = {
   intro: "See what players find on your profile and how you can run your schedule, handle requests and keep track of lessons.",
   navLabel: "Coach guide",
   evidence: {
-    title: "Original iOS screens",
+    titles: {
+      profile: "Editing your profile",
+      availability: "Working days and available slots",
+      bookings: "Requests, invitations and manual bookings",
+      statistics: "Occupancy and demand",
+      media: "Photos, videos and posts",
+    },
     note: "Swipe through the screenshots or open one at full size.",
     open: "Open original screen",
     captions: {

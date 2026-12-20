@@ -48,6 +48,7 @@ export function FeatureShowcase({
             <article
               className={`feature-card feature-card-${media.tone}`}
               key={media.id}
+              id={`feature-${media.id}`}
               data-feature={media.id}
             >
               <button
@@ -89,7 +90,6 @@ export function FeatureShowcase({
           image={selectedMedia.image}
           imageAlt={selectedFeature.alt}
           imageSize={{ width: selectedMedia.width, height: selectedMedia.height }}
-          imagePresentation={selectedMedia.presentation}
           kicker={dialogKicker}
           number={selectedIndex + 1}
           onClose={() => setSelectedId((id) => id === selectedMedia.id ? null : id)}

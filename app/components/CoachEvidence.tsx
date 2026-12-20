@@ -13,8 +13,8 @@ export function CoachEvidence({ section, copy }: {
   const titleId = `coach-${section}-screens`;
   return (
     <aside className={styles.evidence} aria-labelledby={titleId}>
-      <h4 id={titleId}>{copy.title}</h4>
-      {section !== "media" && <p className={styles.evidenceHint}>{copy.note}</p>}
+      <h4 id={titleId}>{copy.titles[section]}</h4>
+      {section === "profile" && <p className={styles.evidenceHint}>{copy.note}</p>}
       <ul className={styles.evidenceRail}>
         {screens.map((id) => (
           <li key={id} data-coach-capture={id}>

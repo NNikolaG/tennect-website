@@ -1,7 +1,7 @@
-import { phoneScreen, searchScreen } from "./showcase-media";
+import { phoneScreen, playerAvailabilityScreen, searchScreen } from "./showcase-media";
 
 export const galleryShowcase = [
-  { id: "availability", analyticsId: "gallery_01", ...phoneScreen("/media/tennect-gallery-availability-ios.webp") },
+  { id: "availability", analyticsId: "gallery_01", ...playerAvailabilityScreen },
   { id: "matches", analyticsId: "gallery_02", ...phoneScreen("/media/tennect-gallery-match-ios.webp") },
   { id: "courts", analyticsId: "gallery_03", ...searchScreen("courts") },
   { id: "coaches", analyticsId: "gallery_coach_search", ...searchScreen("coaches") },

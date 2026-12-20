@@ -71,7 +71,10 @@ export function GalleryShowcase({
                   />
                 </PhoneFrame>
               </div>
-              <figcaption>{item.label}</figcaption>
+              <figcaption>
+                <span className="gallery-item-title">{item.label}</span>
+                <p className="gallery-description">{item.copy}</p>
+              </figcaption>
             </figure>
           );
         })}
@@ -85,7 +88,6 @@ export function GalleryShowcase({
           details={selectedItem.details}
           image={selectedMedia.image}
           imageAlt={selectedItem.alt}
-          imagePresentation={selectedItem.walkthrough ? undefined : "screen"}
           imageSize={{ width: selectedMedia.width, height: selectedMedia.height }}
           kicker={gallery.kicker}
           number={selectedIndex + 1}

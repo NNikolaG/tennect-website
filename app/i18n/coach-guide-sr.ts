@@ -5,7 +5,13 @@ export const srCoachGuide = {
   intro: "Pogledaj šta igrači vide na tvom profilu i kako ti, sa svoje strane, vodiš termine, zahteve i treninge.",
   navLabel: "Vodič za trenere",
   evidence: {
-    title: "Originalni iOS ekrani",
+    titles: {
+      profile: "Uređivanje profila",
+      availability: "Radni dani i slobodni termini",
+      bookings: "Zahtevi, pozivi i ručni unos",
+      statistics: "Popunjenost i potražnja",
+      media: "Fotografije, video i objave",
+    },
     note: "Prevuci kroz snimke ili otvori ekran u punoj veličini.",
     open: "Otvori originalni ekran",
     captions: {

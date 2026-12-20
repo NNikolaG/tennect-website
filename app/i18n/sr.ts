@@ -193,7 +193,7 @@ export const sr: SiteContent = {
         alt: "Pregled meča u aplikaciji Tennect sa igračima, vremenom, podlogom i statusom Na čekanju",
         action: "Istraži organizaciju mečeva",
         copy:
-          "Drži svaki zahtev, potvrđeni meč i važan detalj meča na jednom mestu.",
+          "Proveri ko ti je protivnik, gde igrate i da li je meč potvrđen.",
         details: [
           "Odmah vidi protivnika, datum, vreme, teren i status meča.",
           "Odgovori na nove zahteve i prati predstojeće potvrđene mečeve.",
@@ -205,14 +205,18 @@ export const sr: SiteContent = {
         alt: "Rezultati pretrage teniskih terena u Tennect aplikaciji",
         action: "Istraži pretragu terena",
         copy:
-          "Pronađi pravi teren u blizini pomoću rezultata prilagođenih stvarnim odlukama igrača.",
+          "Sačuvaj omiljene terene da ih lako pronađeš kad dogovaraš sledeći meč.",
         details: [
           "Pretraži terene u blizini i uporedi korisne informacije u jasnoj listi.",
           "Proveri ocene, radno vreme, kontakt podatke i lokaciju.",
           "Sačuvaj favorite kako bi proverene terene ponovo pronašao bez muke.",
         ],
       },
-      coaches: { ...coachDiscovery, label: "Pronađi trenera" },
+      coaches: {
+        ...coachDiscovery,
+        label: "Pronađi trenera",
+        copy: "Pogledaj iskustvo i sertifikate trenera i proveri da li radi sa igračima tvog nivoa.",
+      },
       ranking: {
         label: "Napreduj na rang-listi",
         alt: "Globalna rang-lista tenisera u Tennect aplikaciji",

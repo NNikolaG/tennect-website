@@ -145,7 +145,7 @@
 }
 .mediaIntro .sectionIntro { grid-area: intro; }
 .mediaIntro .evidence { grid-area: evidence; }
-.mediaIntro .evidenceRail { margin-top: 10px; }
+.evidence h4 + .evidenceRail { margin-top: 10px; }
 
 @media (min-width: 1051px) {
   .mediaIntro .evidenceRail { grid-auto-columns: minmax(0, 1fr); }

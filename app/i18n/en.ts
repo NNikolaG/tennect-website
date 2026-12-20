@@ -194,7 +194,7 @@ export const en: SiteContent = {
         alt: "Tennect match preview with player profiles, time, court surface and pending status",
         action: "Explore match management",
         copy:
-          "Keep every request, confirmed match and important match detail together.",
+          "Check who you’re playing, where to meet and whether the match is confirmed.",
         details: [
           "See the opponent, date, time, court and match status at a glance.",
           "Respond to new requests and follow upcoming confirmed matches.",
@@ -206,14 +206,18 @@ export const en: SiteContent = {
         alt: "Search results for tennis courts in Tennect",
         action: "Explore court search",
         copy:
-          "Find the right local court using search results designed around real playing decisions.",
+          "Save your favourite courts so you can find them quickly when planning your next match.",
         details: [
           "Search nearby courts and compare useful information in a clear list.",
           "Check ratings, opening hours, contact details and location.",
           "Save favourites so reliable courts are easy to find again.",
         ],
       },
-      coaches: { ...coachDiscovery, label: "Find a coach" },
+      coaches: {
+        ...coachDiscovery,
+        label: "Find a coach",
+        copy: "Check each coach’s experience, certifications and the playing levels they teach.",
+      },
       ranking: {
         label: "Climb rankings",
         alt: "Global tennis player rankings in Tennect",

@@ -1,0 +1,58 @@
+/* Scale the rim and glass with the device, not the browser viewport. */
+.frame {
+  position: relative;
+  max-width: 100%;
+  border-radius: 16.8% / 8%;
+  background: linear-gradient(112deg, #797876, #eeeae3 9%, #828180 20%, #d0cfc9 42%, #757573 66%, #e7e5df 86%, #7f7d78);
+  box-shadow: inset 0 0 0 1px #26272999, 0 17px 36px rgb(8 39 31 / 20%);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: .55% 1.15%;
+  background: #030304;
+  border-radius: 16% / 7.6%;
+  box-shadow: 0 0 0 .5px #ffffff70, inset 0 0 0 1px #222325;
+}
+
+.display {
+  position: relative;
+  padding: 3.6%;
+}
+
+/* The original iOS captures already contain the status bar and Dynamic Island. */
+.display img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14.3% / 6.58%;
+}
+
+.display::before {
+  content: "";
+  position: absolute;
+  top: .78%;
+  left: 42%;
+  width: 16%;
+  height: .34%;
+  background: #292a2c;
+  border-radius: 999px;
+}
+
+/* Power on the right; action and volume keys on the left. */
+.frame::after, .sideKeys, .sideKeys::before, .sideKeys::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: .9%;
+  background: linear-gradient(#585957, #dad9d5 7%, #969591 35%, #c9c8c4 92%, #50514e);
+  border-radius: 1px;
+  box-shadow: 0 0 0 .5px #14151777;
+}
+
+.frame::after { right: -.76%; top: 30%; height: 11%; }
+.sideKeys { left: -.76%; top: 18%; height: 4%; }
+.sideKeys::before, .sideKeys::after { left: 0; width: 100%; height: 175%; }
+.sideKeys::before { top: 175%; }
+.sideKeys::after { top: 400%; }

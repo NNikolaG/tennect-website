@@ -3,6 +3,7 @@ import { getContent, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { AudienceHero } from "./AudienceHero";
 import { CoachGuide } from "./CoachGuide";
+import { GuideCards } from "./GuideCards";
 import { FeatureShowcase } from "./FeatureShowcase";
 import { FinalDownload } from "./FinalDownload";
 import { GalleryShowcase } from "./GalleryShowcase";
@@ -29,6 +30,7 @@ function PlayerGuides({ locale }: { locale: Locale }) {
         openLabel={content.featureDialog.openLabel}
         sectionLabel={content.aria.features}
       />
+      <GuideCards locale={locale} audience="players" />
       <section className="steps" id="how-it-works" aria-labelledby="steps-title">
         <div className="steps-heading">
           <p className="section-kicker">{content.steps.kicker}</p>
@@ -66,7 +68,12 @@ export function AudienceLanding({ locale, audience }: { locale: Locale; audience
   return (
     <SiteChrome locale={locale} page={audience}>
       <AudienceHero locale={locale} page={audience} />
-      {audience === "players" ? <PlayerGuides locale={locale} /> : <CoachGuide locale={locale} />}
+      {audience === "players" ? <PlayerGuides locale={locale} /> : (
+        <>
+          <GuideCards locale={locale} audience="coaches" />
+          <CoachGuide locale={locale} />
+        </>
+      )}
       <FinalDownload locale={locale} copy={pages[audience].cta} />
       <aside className={styles.otherRole}>
         <p>{pages[other].invitation}</p>

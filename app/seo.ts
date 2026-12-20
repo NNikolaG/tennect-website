@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getPageAlternates, getPagePath, type SitePage } from "./audience-paths";
 import { getContent, type Locale } from "./i18n";
 import { audienceContent } from "./i18n/audience-content";
+import { tennisGuidesContent } from "./i18n/tennis-guides";
+import { isGuideId } from "./tennis-guides";
 import { siteUrl } from "./site-url";
 
 const openGraphLocales: Record<Locale, string> = {
@@ -10,9 +12,19 @@ const openGraphLocales: Record<Locale, string> = {
   ru: "ru_RU",
 };
 
+function getPageCopy(locale: Locale, page: SitePage) {
+  if (page === "home") return getContent(locale).metadata;
+  if (isGuideId(page)) {
+    const guide = tennisGuidesContent[locale].guides[page];
+    const title = guide.title.includes("Tennect") ? guide.title : `${guide.title} | Tennect`;
+    return { title, description: guide.summary };
+  }
+  return audienceContent[locale].pages[page].metadata;
+}
+
 export function buildPageMetadata(locale: Locale, page: SitePage = "home"): Metadata {
   const content = getContent(locale);
-  const metadata = page === "home" ? content.metadata : audienceContent[locale].pages[page].metadata;
+  const metadata = getPageCopy(locale, page);
   const socialTitle = page === "home" ? content.metadata.ogTitle : metadata.title;
   const socialDescription = page === "home" ? content.metadata.ogDescription : metadata.description;
   const pathname = getPagePath(locale, page);

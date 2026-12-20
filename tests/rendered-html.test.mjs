@@ -4,6 +4,9 @@ import { access, readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import test, { after, before } from "node:test";
 import { fileURLToPath } from "node:url";
+import { assertSmartDownloads } from "./download-links.mjs";
+import { registerGalleryDescriptionTests } from "./gallery-descriptions.mjs";
+import { registerTennisGuideTests } from "./tennis-guides.mjs";
 
 const projectRoot = new URL("../", import.meta.url);
 const projectRootPath = fileURLToPath(projectRoot);
@@ -290,7 +293,7 @@ test("preserves the chosen audience when navigating or switching language", asyn
   for (const path of audiencePaths) {
     const html = await htmlFor(path);
     assert.ok(html.includes(`rel="canonical" href="${expectedSiteOrigin}${path}"`));
-    assert.equal((html.match(/href="https:\/\/onelink\.to\/t6wzpr"/g) ?? []).length, 3);
+    assertSmartDownloads(html, 3);
   }
 });
 
@@ -449,7 +452,7 @@ test("shows the refreshed gallery and a localized coach-search card", async () =
       [...gallery.matchAll(/data-gallery-item="([^"]+)"/g)].map((match) => match[1]),
       Object.keys(screens),
     );
-    assert.ok(gallery.includes(`<figcaption>${label}</figcaption>`));
+    assert.ok(gallery.includes(`<span class="gallery-item-title">${label}</span>`));
     for (const [id, [name, analyticsId]] of Object.entries(screens)) {
       const item = gallery.match(new RegExp(`data-gallery-item="${id}">(.+?)</figure>`, "s"))?.[1];
       assert.ok(item?.includes(name), `${path}: ${name}`);
@@ -463,24 +466,8 @@ test("shows the refreshed gallery and a localized coach-search card", async () =
   }));
 });
 
-test("localizes the detailed availability walkthrough", async () => {
-  const [english, serbian, russian] = await Promise.all([
-    htmlFor("/players"),
-    htmlFor("/sr/igraci"),
-    htmlFor("/ru/igroki"),
-  ]);
-
-  assert.equal((english.match(/aria-haspopup="dialog"/g) ?? []).length, 10);
-  assert.match(english, /Tap Morning, Afternoon or Evening/);
-  assert.match(serbian, /Dodirni period Jutro, Popodne ili Veče/);
-  assert.match(russian, /Нажмите «Утро», «День» или «Вечер»/);
-  assert.match(english, /Choose who sees your availability/);
-  assert.match(serbian, /Odredi ko vidi tvoju dostupnost/);
-  assert.match(russian, /Выберите, кто видит вашу доступность/);
-  assert.match(english, /Next instruction/);
-  assert.match(serbian, /Sledeće uputstvo/);
-  assert.match(russian, /Следующая инструкция/);
-});
+registerGalleryDescriptionTests(htmlFor);
+registerTennisGuideTests({ htmlFor, render, origin: expectedSiteOrigin });
 
 test("supports carousel controls, keyboard navigation and touch swipes", async () => {
   const dialogSource = await readFile(
@@ -522,11 +509,8 @@ test("renders analytics markers for feature and download interactions", async ()
     4,
   );
   assert.match(html, /data-analytics-store="google_play"/);
-  assert.equal((html.match(/data-analytics-store="smart_link"/g) ?? []).length, 2);
-  assert.equal(
-    (html.match(/href="https:\/\/onelink\.to\/t6wzpr"/g) ?? []).length,
-    2,
-  );
+  assertSmartDownloads(html, 2);
+  for (const path of ["/sr", "/ru"]) assertSmartDownloads(await htmlFor(path), 2);
   assert.match(
     html,
     /play\.google\.com\/store\/apps\/details\?id=com\.gappcode\.tennect/,

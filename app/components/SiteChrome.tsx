@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { audiences, getPagePath, type SitePage } from "../audience-paths";
-import { oneLinkUrl } from "../download-links";
+import { smartDownloadUrl } from "../download-links";
 import { getContent, locales, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { getPrivacyPolicyUrl } from "../legal-links";
@@ -24,7 +24,7 @@ export function DownloadLink({
   return (
     <a
       className={className}
-      href={oneLinkUrl}
+      href={smartDownloadUrl}
       target="_blank"
       rel="noreferrer"
       data-analytics-event="app_download_click"

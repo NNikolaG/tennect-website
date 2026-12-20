@@ -1,27 +1,39 @@
 import { localePaths, type Locale } from "./i18n";
+import { guideIds } from "./tennis-guides";
 
 export const audiences = ["players", "coaches"] as const;
 export type Audience = (typeof audiences)[number];
-export type SitePage = "home" | Audience;
+export const siteSections = [...audiences, ...guideIds] as const;
+export type SiteSection = (typeof siteSections)[number];
+export type SitePage = "home" | SiteSection;
 
-const audienceSlugs: Record<Locale, Record<Audience, string>> = {
-  en: { players: "players", coaches: "coaches" },
-  sr: { players: "igraci", coaches: "treneri" },
-  ru: { players: "igroki", coaches: "trenery" },
+const sectionSlugs: Record<Locale, Record<SiteSection, string>> = {
+  en: {
+    players: "players", coaches: "coaches", findCoach: "find-tennis-coach",
+    findPartner: "find-tennis-partner", firstLesson: "book-first-tennis-lesson", coachSchedule: "manage-tennis-coaching",
+  },
+  sr: {
+    players: "igraci", coaches: "treneri", findCoach: "pronadji-teniskog-trenera",
+    findPartner: "pronadji-partnera-za-tenis", firstLesson: "zakazi-prvi-teniski-trening", coachSchedule: "organizacija-termina-za-trenere",
+  },
+  ru: {
+    players: "igroki", coaches: "trenery", findCoach: "nayti-tennisnogo-trenera",
+    findPartner: "nayti-partnera-po-tennisu", firstLesson: "zapis-na-pervuyu-trenirovku", coachSchedule: "raspisanie-tennisnogo-trenera",
+  },
 };
 
 export function getPagePath(locale: Locale, page: SitePage = "home") {
   const base = localePaths[locale];
   if (page === "home") return base;
-  return `${base === "/" ? "" : base}/${audienceSlugs[locale][page]}`;
+  return `${base === "/" ? "" : base}/${sectionSlugs[locale][page]}`;
 }
 
-export function getAudienceSlug(locale: Locale, audience: Audience) {
-  return audienceSlugs[locale][audience];
+export function getSectionSlug(locale: Locale, section: SiteSection) {
+  return sectionSlugs[locale][section];
 }
 
-export function getAudienceBySlug(locale: Locale, slug: string) {
-  return audiences.find((audience) => getAudienceSlug(locale, audience) === slug);
+export function getSectionBySlug(locale: Locale, slug: string) {
+  return siteSections.find((section) => getSectionSlug(locale, section) === slug);
 }
 
 export function getPageAlternates(page: SitePage = "home") {

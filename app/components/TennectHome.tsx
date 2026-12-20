@@ -1,4 +1,4 @@
-import { appStoreUrl, googlePlayUrl, oneLinkUrl } from "../download-links";
+import { appStoreUrl, googlePlayUrl, smartDownloadUrl } from "../download-links";
 import { getContent, localePaths, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { getSeoFeatureList } from "../product-features";
@@ -78,7 +78,7 @@ export function TennectHome({ locale }: { locale: Locale }) {
       ))}
       <AudienceHero locale={locale} page="home" />
       {showCommunityMap && (
-        <CommunityMap content={content.community} downloadUrl={oneLinkUrl} locale={locale} />
+        <CommunityMap content={content.community} downloadUrl={smartDownloadUrl} locale={locale} />
       )}
       <AboutTennect copy={audienceContent[locale].home.about} />
       <section className="faq" id="faq">

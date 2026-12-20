@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { audiences, getPagePath, type SitePage } from "../audience-paths";
+import { audiences, getPagePath, type Audience } from "../audience-paths";
 import { getContent, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { DownloadLink } from "./SiteChrome";
@@ -26,7 +26,7 @@ export function AppScreen({ screen, alt, sizes, preload = false }: {
   );
 }
 
-export function AudienceHero({ locale, page }: { locale: Locale; page: SitePage }) {
+export function AudienceHero({ locale, page }: { locale: Locale; page: "home" | Audience }) {
   const { home, pages } = audienceContent[locale];
   const role = page === "home" ? null : pages[page];
   const homeLabel = getContent(locale).hero.eyebrow;

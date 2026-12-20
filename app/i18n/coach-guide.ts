@@ -12,7 +12,12 @@ export type CoachGuideCopy = {
   title: string;
   intro: string;
   navLabel: string;
-  evidence: { title: string; note: string; open: string; captions: Record<CoachCaptureId, string> };
+  evidence: {
+    titles: Record<CoachGuideSection, string>;
+    note: string;
+    open: string;
+    captions: Record<CoachCaptureId, string>;
+  };
   profile: Section & {
     fields: readonly CopyBlock[];
   };

@@ -1,0 +1,36 @@
+import type { Locale } from "./types";
+import type { GuideId } from "../tennis-guides";
+import { enTennisGuides } from "./tennis-guides-en";
+import { srTennisGuides } from "./tennis-guides-sr";
+import { ruTennisGuides } from "./tennis-guides-ru";
+
+export type TennisGuideCopy = {
+  title: string;
+  label: string;
+  summary: string;
+  lead: string;
+  steps: readonly { title: string; copy: string }[];
+  note: string;
+  hero: { caption: string; alt: string };
+  evidence: {
+    title: string;
+    copy: string;
+    screens: readonly { caption: string; alt: string }[];
+  };
+  faq: readonly { question: string; answer: string }[];
+  featureLink: string;
+  cta: { title: string; copy: string };
+};
+
+export type TennisGuidesContent = {
+  common: {
+    title: string; players: string; coaches: string; read: string; explore: string;
+    breadcrumb: string; steps: string; faq: string; related: string; downloadKicker: string;
+    screenNav: string;
+  };
+  guides: Record<GuideId, TennisGuideCopy>;
+};
+
+export const tennisGuidesContent: Record<Locale, TennisGuidesContent> = {
+  en: enTennisGuides, sr: srTennisGuides, ru: ruTennisGuides,
+};

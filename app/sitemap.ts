@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { audiences, getPageAlternates, getPagePath } from "./audience-paths";
+import { siteSections, getPageAlternates, getPagePath } from "./audience-paths";
 import { locales } from "./i18n";
 import { absoluteUrl } from "./site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return (["home", ...audiences] as const).flatMap((page) => {
+  return (["home", ...siteSections] as const).flatMap((page) => {
     const languages = Object.fromEntries(
       Object.entries(getPageAlternates(page)).map(([key, path]) => [key, absoluteUrl(path)]),
     );

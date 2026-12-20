@@ -5,3 +5,5 @@ export function phoneScreen(image: string) {
 export function searchScreen(tab: "players" | "coaches" | "courts") {
   return phoneScreen(`/media/tennect-${tab}-search-v2.webp`);
 }
+
+export const playerAvailabilityScreen = phoneScreen("/media/tennect-gallery-availability-ios.webp");
