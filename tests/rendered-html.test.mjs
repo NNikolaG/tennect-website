@@ -502,7 +502,7 @@ test("renders analytics markers for feature and download interactions", async ()
 
   assert.equal(
     (players.match(/data-analytics-event="select_content"/g) ?? []).length,
-    13,
+    10 + (players.match(/data-guide-link=/g) ?? []).length, // Four features, six gallery cards and each guide.
   );
   for (const id of ["feature_01", "feature_02", "feature_03", "feature_coach_search"]) {
     assert.ok(players.includes(`data-analytics-content-id="${id}"`));

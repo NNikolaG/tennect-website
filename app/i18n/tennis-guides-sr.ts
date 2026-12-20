@@ -1,6 +1,12 @@
 import type { TennisGuidesContent } from "./tennis-guides";
 
 export const srTennisGuides = {
+  library: {
+    nav: "Vodiči",
+    heading: "Teniski vodiči",
+    description: "Saznaj kako da počneš da igraš tenis, nađeš partnera, izabereš trenera i zakažeš prvi čas. Za trenere: kako da organizuješ termine i zahteve na Tennectu.",
+    photoAlt: "Igračica vežba forhend na šljaci dok trenerka prati udarac.",
+  },
   common: {
     title: "Kratki vodiči za više tenisa.", players: "Za igrače i početnike", coaches: "Za trenere",
     read: "Pročitaj vodič", explore: "Pogledaj korake", breadcrumb: "Putanja stranice",
@@ -8,6 +14,31 @@ export const srTennisGuides = {
     downloadKicker: "Sledeći korak je na terenu", screenNav: "Ekrani aplikacije",
   },
   guides: {
+    startTennis: {
+      title: "Kako početi da igraš tenis kao odrasla osoba",
+      label: "Prvi koraci",
+      summary: "Da li ti treba sopstveni reket? Grupa ili individualni čas? Pripremi se za prvi izlazak na teren i probaj jednostavnu vežbu u paru.",
+      lead: "Za početak probaj da razmeniš pet laganih udaraca s nekim preko mreže. Ne moraš još da znaš kako se servira ili broje poeni. Evo kako da stigneš do te prve razmene.",
+      steps: [
+        { title: "Izaberi kako želiš da učiš", copy: "Ako želiš da ti trener odmah pokaže kako da držiš reket i prati svaki udarac, probaj individualni čas. Ako želiš i društvo za igru, pitaj da li postoji grupa odraslih koji takođe kreću od nule." },
+        { title: "Proveri opremu i cenu pre dolaska", copy: "Pre kupovine reketa pitaj da li možeš da ga pozajmiš za prvi čas. Proveri kakve patike su dozvoljene na toj podlozi, da li je teren uključen u cenu i gde se nalazite. Ponesi vodu i odeću u kojoj možeš slobodno da se krećeš." },
+        { title: "Probaj mini-tenis", copy: "Stanite jedno naspram drugog u servisna polja, blizu mreže. Pusti lopticu da jednom odskoči i nežno je vrati partneru. Brojte koliko udaraca možete da povežete. Kad uspete pet puta zaredom, odmaknite se po korak." },
+        { title: "Dogovori sledeću igru", copy: "Posle prvog časa izaberi jednu stvar koju želiš da ponoviš, recimo forhend. Potraži nekoga sličnog nivoa i predloži pola sata lagane razmene bez rezultata. Dogovorite termin i ko će rezervisati teren." },
+      ],
+      note: "Pitanje za kraj prvog časa: „Šta mogu da vežbam s partnerom do sledećeg treninga i kako ću znati da mi ide bolje?“",
+      hero: { caption: "Pretraga → Treneri", alt: "Teniski treneri u Tennect pretrazi sa lokacijama i cenama individualnih i grupnih časova" },
+      evidence: {
+        title: "S kim da vežbaš posle časa?",
+        copy: "Na Tennectu otvori Pretragu, izaberi Igrači i filtriraj po nivou igre i lokaciji. Pogledaj kada je drugi igrač slobodan pre nego što predložiš termin.",
+        screens: [{ caption: "Pretraga → Igrači", alt: "Rezultati pretrage igrača na Tennectu sa nivoom igre i gradom za svaki profil" }],
+      },
+      faq: [
+        { question: "Mogu li da počnem bez partnera za igru?", answer: "Da. Individualni čas možeš da dogovoriš samostalno. Ako ti više odgovara grupa, pitaj trenera ima li mesta među odraslim početnicima i da li možeš da se priključiš bez para." },
+        { question: "Šta ako nam se razmena završi posle jednog udarca?", answer: "Priđite malo bliže mreži. Neka ti partner za početak lagano baci lopticu rukom, a ti pokušaj da mu je vratiš reketom tako da može da je uhvati. Posle nekoliko pokušaja zamenite uloge." },
+      ],
+      featureLink: "Pogledaj kako da pronađeš trenera",
+      cta: { title: "Vreme je za prvu razmenu.", copy: "Pronađi trenera za prvi čas ili nekoga s kim možeš da vežbaš na Tennectu." },
+    },
     findPartner: {
       title: "Kako pronaći partnera za tenis svog nivoa",
       label: "Partner za tenis",

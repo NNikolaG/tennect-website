@@ -14,7 +14,7 @@
   padding: clamp(32px, 5vw, 72px);
 }
 .heroCopy { align-self: center; }
-.hero h1, .guide h2, .guide h3, .library h2, .guideCard h3 {
+.hero h1, .guide h2, .guide h3, .libraryIntro h1, .library h2, .guideCard h3 {
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
   letter-spacing: -.025em;
@@ -82,20 +82,88 @@
 .guide a:focus-visible, .guide summary:focus-visible, .library a:focus-visible { outline: 3px solid var(--clay); outline-offset: 5px; border-radius: 4px; }
 .guide[data-tone="clay"] .hero a:focus-visible,
 .guide[data-tone="forest"] .hero a:focus-visible { outline-color: var(--paper); }
+.libraryIntro {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 36px;
+  justify-content: space-between;
+  padding: 18px clamp(28px, 4vw, 72px) 32px;
+}
+.libraryIntro h1 { font-size: clamp(2.5rem, 4.6vw, 5.25rem); text-transform: uppercase; }
+.libraryIntro nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.libraryIntro a {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: .9rem;
+  font-weight: 800;
+  gap: 14px;
+  min-height: 44px;
+  padding: 8px 20px;
+  touch-action: manipulation;
+}
+.libraryIntro a:hover { background: var(--lime); }
+.libraryIntro a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 .library { margin: 0 24px 64px; scroll-margin-top: 24px; }
 .library[data-audience="coaches"] { margin-top: 64px; }
 .library h2 { font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 28px; text-transform: uppercase; }
 .cards { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .library[data-count="1"] .cards { grid-template-columns: minmax(0, 1fr); }
+.library[data-count="4"]:not([data-catalog]) .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .guideCard { display: flex; flex-direction: column; border-radius: 24px; background: var(--cream); padding: clamp(24px, 3vw, 42px); }
 .guideCard[data-tone="lime"] { background: var(--lime); }
 .guideCard[data-tone="clay"] { background: var(--clay); color: var(--paper); }
 .guideCard[data-tone="forest"] { background: var(--forest-deep); color: var(--paper); }
+.cardCopy { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.guideCard { overflow-wrap: anywhere; touch-action: manipulation; }
+.guideCard[data-featured] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  overflow: hidden;
+  padding: 0;
+}
+.guideCard[data-featured] .cardCopy { justify-content: center; padding: clamp(30px, 4.5vw, 80px); }
+.guideCard[data-featured] .cardKicker { align-items: center; color: var(--lime); display: flex; gap: 10px; }
+.guideCard[data-featured] .cardKicker::before { background: currentColor; border-radius: 50%; content: ""; height: 9px; width: 9px; }
+.guideCard[data-featured] h3 { font-size: clamp(2.25rem, 4.1vw, 5.4rem); line-height: 1; text-transform: uppercase; }
+.cover { height: 100%; min-height: 0; object-fit: cover; object-position: 46% 40%; width: 100%; }
 .guideCard h3 { font-size: clamp(1.65rem, 2.4vw, 2.4rem); max-width: 36ch; }
 .guideCard p { font-size: .95rem; line-height: 1.7; max-width: 70ch; }
 .guideCard .cardKicker { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 18px; }
 .readLink { display: flex; align-items: center; gap: 20px; font-size: .8rem; font-weight: 800; text-transform: uppercase; padding-top: 24px; margin-top: auto; }
 .guideCard:hover .readLink { text-decoration: underline; text-underline-offset: 5px; }
+.guideCard[data-featured] .readLink {
+  align-self: flex-start;
+  background: var(--lime);
+  border-radius: 99px;
+  color: var(--ink);
+  margin-top: 18px;
+  padding: 14px 22px;
+}
+.guideCard[data-featured] .readLink span { font-size: 1.2rem; line-height: 1; }
+.guideCard[data-featured] .cardCopy > p:not(.cardKicker) { font-size: clamp(1rem, 1.25vw, 1.2rem); margin: 20px 0 8px; max-width: 48ch; }
+.library[data-catalog][data-audience="coaches"] .guideCard {
+  isolation: isolate;
+  overflow: hidden;
+  padding-right: 40%;
+  position: relative;
+}
+.coachScreen {
+  position: absolute;
+  right: 9%;
+  top: 12%;
+  transform: rotate(7deg);
+  width: min(26%, 250px);
+  z-index: -1;
+}
+.library[data-catalog][data-audience="coaches"] .readLink { color: var(--lime); }
+@media (min-width: 1200px) {
+  .library[data-count="4"]:not([data-catalog]) .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .library[data-count="4"]:not([data-catalog]) .guideCard { padding: clamp(22px, 2vw, 36px); }
+}
 @media (max-width: 800px) {
   .hero { grid-template-columns: minmax(0, 1fr); margin-inline: 10px; border-radius: 26px; }
   .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
@@ -104,7 +172,16 @@
   .steps, .faq { grid-template-columns: minmax(0, 1fr); }
   .shortcut { max-width: 100%; min-width: 0; }
   .library { margin-inline: 14px; }
-  .cards { grid-template-columns: minmax(0, 1fr); }
+  .libraryIntro { padding: 12px 18px 24px; }
+  .libraryIntro a { font-size: .8rem; gap: 8px; padding-inline: 14px; }
+  .cards, .library[data-count="4"]:not([data-catalog]) .cards, .guideCard[data-featured] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guideCard[data-featured] .cardCopy { padding: 28px 24px; }
+  .guideCard[data-featured] h3 { font-size: clamp(2rem, 7vw, 3.5rem); }
+  .cover { aspect-ratio: 16/10; height: auto; object-position: center 30%; }
+  .library[data-catalog][data-audience="coaches"] .guideCard { padding: 26px 24px 0; }
+  .coachScreen { align-self: center; margin: 24px 0 -210px; position: relative; right: auto; top: auto; transform: none; width: 200px; }
 }
 @media (max-width: 600px) {
   .screen { max-width: 230px; }

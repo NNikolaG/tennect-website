@@ -4,6 +4,7 @@ import { audiences, getPagePath, type SitePage } from "../audience-paths";
 import { smartDownloadUrl } from "../download-links";
 import { getContent, locales, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
+import { tennisGuidesContent } from "../i18n/tennis-guides";
 import { getPrivacyPolicyUrl } from "../legal-links";
 import { showCommunityMap } from "../site-visibility";
 import { guideTopics, isGuideId } from "../tennis-guides";
@@ -58,11 +59,19 @@ export function SiteChrome({ children, locale, page }: {
   const content = getContent(locale);
   const audience = audienceContent[locale];
   const home = getPagePath(locale);
-  const audienceLinks = audiences.map((role) => (
-    <a href={getPagePath(locale, role)} aria-current={page === role ? "page" : undefined} key={role}>
-      {audience.pages[role].label}
-    </a>
-  ));
+  const sectionLinks = (
+    <>
+      {audiences.map((role) => (
+        <a href={getPagePath(locale, role)} aria-current={page === role ? "page" : undefined} key={role}>
+          {audience.pages[role].label}
+        </a>
+      ))}
+      <a href={getPagePath(locale, "guides")}
+        aria-current={page === "guides" ? "page" : isGuideId(page) ? "location" : undefined}>
+        {tennisGuidesContent[locale].library.nav}
+      </a>
+    </>
+  );
   const homeSectionLinks = [
     ...(showCommunityMap ? [["community", audience.home.community]] : []),
     ["about", audience.home.about.label],
@@ -77,7 +86,7 @@ export function SiteChrome({ children, locale, page }: {
       <header className={`site-header ${styles.header}`}>
         <Brand href={home} label={content.aria.home} />
         <nav className="desktop-nav" aria-label={content.aria.primaryNav}>
-          {audienceLinks}
+          {sectionLinks}
           {homeSectionLinks}
         </nav>
         <div className="header-tools">
@@ -108,7 +117,7 @@ export function SiteChrome({ children, locale, page }: {
           <details className="mobile-menu">
             <summary aria-label={content.aria.openNav}>{content.nav.menu}</summary>
             <nav aria-label={content.aria.mobileNav}>
-              {audienceLinks}
+              {sectionLinks}
               {homeSectionLinks}
             </nav>
           </details>

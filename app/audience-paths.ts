@@ -3,20 +3,23 @@ import { guideIds } from "./tennis-guides";
 
 export const audiences = ["players", "coaches"] as const;
 export type Audience = (typeof audiences)[number];
-export const siteSections = [...audiences, ...guideIds] as const;
+export const siteSections = [...audiences, "guides", ...guideIds] as const;
 export type SiteSection = (typeof siteSections)[number];
 export type SitePage = "home" | SiteSection;
 
 const sectionSlugs: Record<Locale, Record<SiteSection, string>> = {
   en: {
+    guides: "guides", startTennis: "start-tennis-as-an-adult",
     players: "players", coaches: "coaches", findCoach: "find-tennis-coach",
     findPartner: "find-tennis-partner", firstLesson: "book-first-tennis-lesson", coachSchedule: "manage-tennis-coaching",
   },
   sr: {
+    guides: "vodici", startTennis: "kako-poceti-igrati-tenis",
     players: "igraci", coaches: "treneri", findCoach: "pronadji-teniskog-trenera",
     findPartner: "pronadji-partnera-za-tenis", firstLesson: "zakazi-prvi-teniski-trening", coachSchedule: "organizacija-termina-za-trenere",
   },
   ru: {
+    guides: "rukovodstva", startTennis: "kak-nachat-igrat-v-tennis",
     players: "igroki", coaches: "trenery", findCoach: "nayti-tennisnogo-trenera",
     findPartner: "nayti-partnera-po-tennisu", firstLesson: "zapis-na-pervuyu-trenirovku", coachSchedule: "raspisanie-tennisnogo-trenera",
   },

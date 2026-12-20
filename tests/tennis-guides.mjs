@@ -5,11 +5,17 @@ import { assertSmartDownloads } from "./download-links.mjs";
 import { escapeHtml, readJsonLd, withoutScripts } from "./html.mjs";
 
 const locales = [
-  { code: "en", lang: "en", prefix: "", players: "/players", coaches: "/coaches" },
-  { code: "sr", lang: "sr-Latn", prefix: "/sr", players: "/sr/igraci", coaches: "/sr/treneri" },
-  { code: "ru", lang: "ru", prefix: "/ru", players: "/ru/igroki", coaches: "/ru/trenery" },
+  { code: "en", lang: "en", prefix: "", players: "/players", coaches: "/coaches", hub: "/guides", label: "Guides" },
+  { code: "sr", lang: "sr-Latn", prefix: "/sr", players: "/sr/igraci", coaches: "/sr/treneri", hub: "/sr/vodici", label: "Vodiči" },
+  { code: "ru", lang: "ru", prefix: "/ru", players: "/ru/igroki", coaches: "/ru/trenery", hub: "/ru/rukovodstva", label: "Руководства" },
 ];
 const topics = [
+  {
+    id: "startTennis", audience: "players", feature: "feature-coaches",
+    slugs: ["start-tennis-as-an-adult", "kako-poceti-igrati-tenis", "kak-nachat-igrat-v-tennis"],
+    titles: ["How to start playing tennis as an adult", "Kako početi da igraš tenis kao odrasla osoba", "Как начать играть в теннис во взрослом возрасте"],
+    screens: ["tennect-coaches-search-v2.webp", "tennect-players-search-v2.webp"],
+  },
   {
     id: "findPartner", audience: "players", feature: "feature-players",
     slugs: ["find-tennis-partner", "pronadji-partnera-za-tenis", "nayti-partnera-po-tennisu"],
@@ -38,16 +44,56 @@ const topics = [
 const route = (topic, index) => `${locales[index].prefix}/${topic.slugs[index]}`;
 const count = (html, pattern) => (html.match(pattern) ?? []).length;
 
+function schemaFor(schemas, type, path) {
+  const matches = schemas.filter((entry) => entry["@type"] === type);
+  assert.equal(matches.length, 1, `${path}: expected one ${type} script`);
+  assert.equal(matches[0]["@context"], "https://schema.org");
+  return matches[0];
+}
+
+function assertNavigation(html, locale, current) {
+  const header = html.match(/<header\b[^>]*>(.*?)<\/header>/s)?.[1];
+  assert.ok(header);
+  const menus = [...header.matchAll(/<nav\b[^>]*>(.*?)<\/nav>/gs)];
+  assert.equal(menus.length, 2, "desktop and mobile menus");
+  for (const [, menu] of menus) {
+    const links = [...menu.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+    const hubIndex = links.findIndex(([, href]) => href === locale.hub);
+    assert.ok(hubIndex > 0, `missing ${locale.hub}`);
+    assert.equal(links[hubIndex - 1][1], locale.coaches);
+    assert.ok(links[hubIndex + 1]?.[1].endsWith("#about"));
+    const [hubLink, , label] = links[hubIndex];
+    assert.equal(label, locale.label);
+    assert.equal(hubLink.match(/aria-current="([^"]+)"/)?.[1], current);
+  }
+}
+
+function assertLocalizedRoute(html, index, origin, topic) {
+  const pathFor = i => topic ? route(topic, i) : locales[i].hub;
+  const path = pathFor(index);
+  const locale = locales[index];
+  assertNavigation(html, locale, topic ? "location" : "page");
+  assert.ok(html.includes(`<html lang="${locale.lang}"`));
+  assert.equal(count(html, /<h1\b/g), 1);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert.ok(title, path);
+  if (topic) assert.ok(title.startsWith(topic.titles[index]), path);
+  assert.equal(count(title, /Tennect/gi), 1, `${path}: include the brand only once`);
+  assert.ok(html.includes(`property="og:title" content="${title}"`));
+  assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+  assert.ok(html.includes(`property="og:url" content="${origin}${path}"`));
+  assert.match(html, /<meta name="description" content="[^"]+"/);
+  for (const [i, other] of locales.entries()) {
+    const translated = pathFor(i);
+    assert.ok(html.includes(`href="${translated}" hrefLang="${other.lang}"`), "language menu retains the topic");
+    assert.ok(html.includes(`hrefLang="${other.lang}" href="${origin}${translated}"`), "hreflang retains the topic");
+  }
+  assert.ok(html.includes(`hrefLang="x-default" href="${origin}${pathFor(0)}"`));
+}
+
 function assertGuideSchemas(schemas, html, topic, locale, origin, path) {
   const url = origin + path;
-  function schemaFor(type) {
-    const matches = schemas.filter((entry) => entry["@type"] === type);
-    assert.equal(matches.length, 1, `${path}: expected one ${type} script`);
-    assert.equal(matches[0]["@context"], "https://schema.org");
-    return matches[0];
-  }
-
-  const article = schemaFor("Article");
+  const article = schemaFor(schemas, "Article", path);
   assert.equal(article.url, url);
   assert.equal(article.mainEntityOfPage, url);
   assert.equal(article.inLanguage, locale.lang);
@@ -60,7 +106,7 @@ function assertGuideSchemas(schemas, html, topic, locale, origin, path) {
     assert.equal(organization.url, `${origin}/`);
   }
 
-  const trail = schemaFor("BreadcrumbList").itemListElement;
+  const trail = schemaFor(schemas, "BreadcrumbList", path).itemListElement;
   assert.equal(trail.length, 2);
   const parent = locale[topic.audience];
   const labels = html.match(/<ol><li><a href="([^"]+)">([^<]+)<\/a><\/li><li aria-current="page">([^<]+)<\/li><\/ol>/);
@@ -75,29 +121,41 @@ function assertGuideSchemas(schemas, html, topic, locale, origin, path) {
 
 export function registerTennisGuideTests({ htmlFor, render, origin }) {
   for (const [index, locale] of locales.entries()) {
+    test(`lists every guide once in the ${locale.code} hub and its structured data`, async () => {
+      const source = await htmlFor(locale.hub);
+      const html = withoutScripts(source);
+      assertLocalizedRoute(html, index, origin);
+      assert.match(html, /<img\b(?=[^>]*coach-demo-forehand\.webp)[^>]*loading="eager"/);
+      for (const audience of ["players", "coaches"]) {
+        assert.equal(count(html, new RegExp(` id="${audience}"`, "g")), 1);
+      }
+      const links = [...html.matchAll(/<a\b[^>]*data-guide-link="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+      assert.deepEqual(links.map(([, id]) => id), topics.map(topic => topic.id));
+      assert.deepEqual(links.filter(([tag]) => tag.includes("data-featured=")).map(([, id]) => id), ["startTennis"]);
+      for (const [i, [anchor, , content]] of links.entries()) {
+        assert.ok(anchor.includes(`href="${route(topics[i], index)}"`), topics[i].id);
+        assert.ok(content.includes(escapeHtml(topics[i].titles[index])), topics[i].id);
+      }
+      const schemas = readJsonLd(source);
+      assert.ok(!schemas.some(schema => schema["@type"] === "Article"));
+      const collection = schemaFor(schemas, "CollectionPage", locale.hub);
+      assert.equal(collection.url, origin + locale.hub);
+      assert.equal(collection.inLanguage, locale.lang);
+      assert.equal(collection.mainEntity["@type"], "ItemList");
+      const items = collection.mainEntity.itemListElement;
+      assert.deepEqual(items.map(item => item.position), topics.map((_, i) => i + 1));
+      assert.deepEqual(items.map(item => item.url ?? item.item?.url ?? item.item), topics.map(topic => origin + route(topic, index)));
+    });
+
     for (const topic of topics) {
       test(`renders the ${topic.id} guide and original screens without JavaScript in ${locale.code}`, async () => {
         const path = route(topic, index);
         const source = await htmlFor(path);
         const html = withoutScripts(source);
         assertGuideSchemas(readJsonLd(source), html, topic, locale, origin, path);
-        assert.ok(html.includes(`<html lang="${locale.lang}"`));
-        assert.equal(count(html, /<h1\b/g), 1);
+        assertLocalizedRoute(html, index, origin, topic);
         assert.ok(html.includes(`<h1>${topic.titles[index]}</h1>`));
         assert.ok(html.includes(`data-tennis-guide="${topic.id}"`));
-        const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
-        assert.ok(title?.startsWith(topic.titles[index]), path);
-        assert.equal(count(title, /Tennect/gi), 1, `${path}: include the brand only once`);
-        assert.ok(html.includes(`property="og:title" content="${title}"`));
-        assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
-        assert.ok(html.includes(`property="og:url" content="${origin}${path}"`));
-        assert.match(html, /<meta name="description" content="[^"]+"/);
-        for (const [otherIndex, other] of locales.entries()) {
-          const translated = route(topic, otherIndex);
-          assert.ok(html.includes(`href="${translated}" hrefLang="${other.lang}"`), "language menu retains the topic");
-          assert.ok(html.includes(`hrefLang="${other.lang}" href="${origin}${translated}"`), "hreflang retains the topic");
-        }
-        assert.ok(html.includes(`hrefLang="x-default" href="${origin}${route(topic, 0)}"`));
         const steps = html.match(/<section[^>]+id="training-steps"[^>]*>(.*?)<\/section>/s)?.[1];
         assert.ok(steps);
         assert.equal(count(steps, /<li>/g), 4);
@@ -111,7 +169,7 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
         assert.ok((await htmlFor(parent)).includes(`id="${topic.feature}"`), "feature target exists");
         const related = html.match(/<section[^>]*data-guide-library[^>]*>(.*?)<\/section>/s)?.[1];
         assert.ok(related);
-        assert.equal(count(related, /data-guide-link=/g), 3);
+        assert.equal(count(related, /data-guide-link=/g), topics.length - 1);
         assert.ok(!related.includes(`data-guide-link="${topic.id}"`), "no self-link in related guides");
         for (const other of topics.filter((item) => item.id !== topic.id)) {
           assert.ok(related.includes(`href="${route(other, index)}"`));
@@ -133,15 +191,17 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
         const html = await htmlFor(route(topic, index));
         return html.match(/<meta name="description" content="([^"]+)"/)?.[1];
       }));
-      assert.equal(new Set(descriptions).size, 4, "each intent has a unique description");
+      assert.equal(new Set(descriptions).size, topics.length, "each intent has a unique description");
     });
   }
 
   test("keeps guide metadata off home and audience pages", async () => {
     for (const locale of locales) {
       for (const path of [locale.prefix || "/", locale.players, locale.coaches]) {
-        const schemas = readJsonLd(await htmlFor(path));
-        assert.ok(!schemas.some((schema) => ["Article", "BreadcrumbList"].includes(schema["@type"])), path);
+        const source = await htmlFor(path);
+        assertNavigation(withoutScripts(source), locale);
+        const schemas = readJsonLd(source);
+        assert.ok(!schemas.some((schema) => ["Article", "BreadcrumbList", "CollectionPage"].includes(schema["@type"])), path);
       }
     }
   });
@@ -160,18 +220,17 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
     }
   });
 
-  test("statically publishes all twelve guide URLs and preserves the original coach-guide addresses", async () => {
+  test("statically publishes all localized guide pages and indexes", async () => {
     const manifest = JSON.parse(await readFile(new URL("../.next/prerender-manifest.json", import.meta.url), "utf8"));
     const sitemap = await (await render("/sitemap.xml")).text();
-    assert.equal(count(sitemap, /<loc>/g), 21);
-    for (const topic of topics) {
-      for (const index of locales.keys()) {
-        const path = route(topic, index);
+    assert.equal(count(sitemap, /<loc>/g), locales.length * (4 + topics.length));
+    for (const [index, locale] of locales.entries()) {
+      for (const path of [locale.hub, ...topics.map(topic => route(topic, index))]) {
         assert.ok(manifest.routes[path], `${path} is pre-rendered`);
         assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`));
       }
     }
-    for (const path of ["/sr/find-tennis-coach", "/ru/pronadji-teniskog-trenera", "/sr/book-first-tennis-lesson", "/find-tennis-coach/not-a-page"]) {
+    for (const path of ["/sr/guides", "/ru/vodici", "/sr/find-tennis-coach", "/ru/pronadji-teniskog-trenera", "/sr/book-first-tennis-lesson", "/find-tennis-coach/not-a-page"]) {
       assert.equal((await render(path)).status, 404, path);
     }
   });

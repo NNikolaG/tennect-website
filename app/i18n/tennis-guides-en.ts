@@ -1,6 +1,12 @@
 import type { TennisGuidesContent } from "./tennis-guides";
 
 export const enTennisGuides = {
+  library: {
+    nav: "Guides",
+    heading: "Tennis guides",
+    description: "Start playing tennis as an adult, find a partner, choose a coach and book your first lesson. For coaches: manage your schedule and requests with Tennect.",
+    photoAlt: "A player practising her forehand on a clay court as her coach watches.",
+  },
   common: {
     title: "Short guides. More tennis.", players: "For players and beginners", coaches: "For coaches",
     read: "Read the guide", explore: "See the steps", breadcrumb: "Breadcrumb",
@@ -8,6 +14,31 @@ export const enTennisGuides = {
     downloadKicker: "Your next step is on court", screenNav: "App screens",
   },
   guides: {
+    startTennis: {
+      title: "How to start playing tennis as an adult",
+      label: "Getting started",
+      summary: "Do you need your own racket? Is a group or private lesson a better fit? Get ready for your first session and try a simple drill with a partner.",
+      lead: "Give yourself one goal for your first day on court: keep a gentle rally going for five shots. You can do that before you know how to serve or keep score. Here’s how to get started.",
+      steps: [
+        { title: "Choose how you want to learn", copy: "Try a private lesson if you want a coach to show you how to hold the racket and give feedback on each shot. If you’d like to meet people to play with, ask about an adult group for complete beginners." },
+        { title: "Check what’s included", copy: "Before buying a racket, ask if you can borrow one for your first lesson. Check which shoes the court requires, whether the fee includes court hire and where to meet. Bring water and wear clothes you can move in." },
+        { title: "Play a little mini tennis", copy: "Stand opposite each other in the service boxes, close to the net. Let the ball bounce once and gently tap it back to your partner. Count each shot you manage together. Once you reach five in a row, both take a step back." },
+        { title: "Plan your next hit", copy: "Pick one thing from your lesson to practise, such as your forehand. Find someone at a similar level and suggest half an hour of rallying without keeping score. Agree on a time and decide who will book the court." },
+      ],
+      note: "Before you leave, ask your coach: “What can I practise with a partner before our next lesson, and how will I know I’m improving?”",
+      hero: { caption: "Search → Coaches", alt: "Tennect coach search showing locations and prices for private and group lessons" },
+      evidence: {
+        title: "Who can you practise with?",
+        copy: "Open Search in Tennect, select Players and filter by level and location. Check a player’s availability before suggesting a time to play.",
+        screens: [{ caption: "Search → Players", alt: "Tennect player search results with each player’s level and city" }],
+      },
+      faq: [
+        { question: "Can I start without a tennis partner?", answer: "Yes. You can book a private lesson on your own. If you prefer a group, ask the coach whether their adult beginner sessions have room for someone joining solo." },
+        { question: "What if we can’t get past the first shot?", answer: "Move closer to the net. Have your partner gently toss you the ball by hand. Try to tap it back with your racket so they can catch it. Swap roles after a few attempts." },
+      ],
+      featureLink: "See how to find a coach",
+      cta: { title: "Ready for your first rally?", copy: "Use Tennect to find a coach for your first lesson or a partner to practise with." },
+    },
     findPartner: {
       title: "How to find a tennis partner at your level",
       label: "Find a tennis partner",

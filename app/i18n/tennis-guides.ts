@@ -23,6 +23,12 @@ export type TennisGuideCopy = {
 };
 
 export type TennisGuidesContent = {
+  library: {
+    nav: string;
+    heading: string;
+    description: string;
+    photoAlt: string;
+  };
   common: {
     title: string; players: string; coaches: string; read: string; explore: string;
     breadcrumb: string; steps: string; faq: string; related: string; downloadKicker: string;

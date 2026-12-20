@@ -19,7 +19,9 @@ export function registerPageDeliveryTests({ htmlFor, render }) {
     const sitemap = await (await render("/sitemap.xml")).text();
     const titles = new Set();
     const descriptions = new Set();
-    for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)];
+    assert.ok(urls.length > 0);
+    for (const [, url] of urls) {
       const path = new URL(url).pathname;
       const html = withoutScripts(await htmlFor(path));
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -42,6 +44,6 @@ export function registerPageDeliveryTests({ htmlFor, render }) {
         }
       }
     }
-    assert.equal(titles.size, 21);
+    assert.equal(titles.size, urls.length);
   });
 }

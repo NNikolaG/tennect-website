@@ -21,6 +21,10 @@ const openGraphLocales: Record<Locale, string> = {
 
 function getPageCopy(locale: Locale, page: SitePage) {
   if (page === "home") return getContent(locale).metadata;
+  if (page === "guides") {
+    const { heading, description } = tennisGuidesContent[locale].library;
+    return { title: `${heading} | Tennect`, description };
+  }
   if (isGuideId(page)) {
     const guide = tennisGuidesContent[locale].guides[page];
     const title = guide.title.includes("Tennect") ? guide.title : `${guide.title} | Tennect`;
