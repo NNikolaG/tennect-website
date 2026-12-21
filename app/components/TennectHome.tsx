@@ -2,10 +2,10 @@ import { appStoreUrl, googlePlayUrl, smartDownloadUrl } from "../download-links"
 import { getContent, localePaths, type Locale } from "../i18n";
 import { audienceContent } from "../i18n/audience-content";
 import { getSeoFeatureList } from "../product-features";
-import { tennectOrganization } from "../seo";
+import { getShareImage, tennectOrganization } from "../seo";
 import { showCommunityMap } from "../site-visibility";
 import { absoluteUrl } from "../site-url";
-import { ActionIcon } from "./ActionIcon";
+import { Questions, questionsFor } from "./Questions";
 import { AboutTennect } from "./AboutTennect";
 import { AudienceHero } from "./AudienceHero";
 import { CommunityMap } from "./CommunityMap";
@@ -27,9 +27,6 @@ const globalIdentitySchemas = [
 
 export function TennectHome({ locale }: { locale: Locale }) {
   const content = getContent(locale);
-  const questionHref = `mailto:tennect@outlook.com?subject=${encodeURIComponent(
-    `Tennect — ${content.faq.ask}`,
-  )}`;
   const softwareSchema = {
     "@type": "MobileApplication",
     name: "Tennect",
@@ -38,7 +35,7 @@ export function TennectHome({ locale }: { locale: Locale }) {
     inLanguage: content.htmlLang,
     description: content.schema.description,
     featureList: getSeoFeatureList(content.schema.features),
-    image: absoluteUrl("/og.png"),
+    image: absoluteUrl(getShareImage(locale, "home").url),
     url: absoluteUrl(localePaths[locale]),
     installUrl: [appStoreUrl, googlePlayUrl],
     offers: {
@@ -50,7 +47,7 @@ export function TennectHome({ locale }: { locale: Locale }) {
   const faqSchema = {
     "@type": "FAQPage",
     inLanguage: content.htmlLang,
-    mainEntity: content.faq.items.map((faq) => ({
+    mainEntity: questionsFor(locale, "home").map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -70,27 +67,7 @@ export function TennectHome({ locale }: { locale: Locale }) {
         <CommunityMap content={content.community} downloadUrl={smartDownloadUrl} locale={locale} />
       )}
       <AboutTennect copy={audienceContent[locale].home.about} />
-      <section className="faq" id="faq">
-        <div className="faq-heading">
-          <p className="section-kicker">{content.faq.kicker}</p>
-          <h2>{content.faq.title}</h2>
-          <a href={questionHref}>
-            {content.faq.ask} <ActionIcon name="email" />
-          </a>
-        </div>
-        <div className="faq-list">
-          {content.faq.items.map((faq, index) => (
-            <details key={faq.question}>
-              <summary>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {faq.question}
-                <b aria-hidden="true">+</b>
-              </summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Questions locale={locale} page="home" />
       <FinalDownload locale={locale} copy={content.finalCta} showStores />
     </SiteChrome>
   );

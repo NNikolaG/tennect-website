@@ -1,36 +1,33 @@
 import Image from "next/image";
-import { getPagePath, type Audience } from "../audience-paths";
+import type { Audience } from "../audience-paths";
+import { guideLinkProps } from "../guide-links";
 import type { Locale } from "../i18n";
 import { tennisGuidesContent } from "../i18n/tennis-guides";
 import { heroImageProps } from "../showcase-media";
-import { featuredGuide, guideIds, guideTopics, guidesFor, type GuideId } from "../tennis-guides";
+import { featuredGuide, guideTopics, guidesFor } from "../tennis-guides";
 import { PhoneFrame } from "./PhoneFrame";
 import styles from "./TennisGuide.module.css";
 
-type GuideCardsProps = { locale: Locale } & (
-  | { audience: Audience; catalog?: boolean; exclude?: never }
-  | { exclude: GuideId; audience?: never; catalog?: never }
-);
+type GuideCardsProps = { locale: Locale; audience: Audience; catalog?: boolean };
 
-export function GuideCards({ locale, audience, exclude, catalog }: GuideCardsProps) {
+export function GuideCards({ locale, audience, catalog }: GuideCardsProps) {
   const { common, guides, library } = tennisGuidesContent[locale];
-  const ids = audience ? guidesFor(audience) : guideIds.filter((id) => id !== exclude);
+  const ids = guidesFor(audience).filter((id) => catalog || id !== "startTennis");
   const section = catalog ? audience : "guides";
-  const heading = catalog ? common[audience] : exclude ? common.related : common.title;
+  const heading = catalog ? common[audience] : common.title;
   return (
     <section className={styles.library} id={section} data-guide-library data-audience={audience}
       data-catalog={catalog} data-count={ids.length} aria-labelledby={`${section}-library-title`}>
-      <h2 id={`${section}-library-title`} className={catalog && audience === "players" ? "sr-only" : undefined}>{heading}</h2>
+      <h2 id={`${section}-library-title`}>{heading}</h2>
       <div className={styles.cards}>
         {ids.map((id) => {
           const featured = catalog && id === featuredGuide;
           const { hero, tone } = guideTopics[id];
           const copy = guides[id];
           return (
-            <a className={styles.guideCard} href={getPagePath(locale, id)} key={id}
-              aria-labelledby={`guide-${id}`} data-featured={featured || undefined} data-guide-link={id} data-tone={tone}
-              data-analytics-event="select_content" data-analytics-content-type="guide"
-              data-analytics-content-id={id} data-analytics-placement={exclude ? "related_guides" : "guide_library"}>
+            <a className={styles.guideCard} key={id}
+              aria-labelledby={`guide-${id}`} data-featured={featured || undefined} data-tone={tone}
+              {...guideLinkProps(locale, id, catalog ? "guide_library" : `${audience}_guides`)}>
               <div className={styles.cardCopy}>
                 <p className={styles.cardKicker}>{copy.label}</p>
                 <h3 id={`guide-${id}`}>{copy.title}</h3>
@@ -40,12 +37,13 @@ export function GuideCards({ locale, audience, exclude, catalog }: GuideCardsPro
               {featured && (
                 <Image className={styles.cover} src="/media/coach-demo-forehand.webp"
                   width={960} height={720} alt={library.photoAlt} sizes="(max-width: 800px) 100vw, 49vw"
-                  {...heroImageProps} />
+                />
               )}
-              {catalog && audience === "coaches" && (
-                <PhoneFrame className={styles.coachScreen}>
+              {catalog && ids.length === 1 && (
+                <PhoneFrame className={styles.cardScreen}>
                   <Image src={hero.image} width={hero.width} height={hero.height}
-                    sizes="auto, 220px" alt={copy.hero.alt} />
+                    sizes="(max-width: 800px) 186px, 232px" alt={copy.hero.alt}
+                    {...(audience === "players" && heroImageProps)} />
                 </PhoneFrame>
               )}
             </a>

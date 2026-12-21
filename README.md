@@ -5,11 +5,11 @@ coaches and courts, organising matches, and scheduling tennis lessons.
 
 ## Languages
 
-| Language | Home | Players | Coaches | Guides |
-| --- | --- | --- | --- | --- |
-| English | `/` | `/players` | `/coaches` | `/guides` |
-| Serbian | `/sr` | `/sr/igraci` | `/sr/treneri` | `/sr/vodici` |
-| Russian | `/ru` | `/ru/igroki` | `/ru/trenery` | `/ru/rukovodstva` |
+| Language | Home | Players | Lessons | For coaches | Guides |
+| --- | --- | --- | --- | --- | --- |
+| English | `/` | `/players` | `/tennis-lessons` | `/coaches` | `/guides` |
+| Serbian | `/sr` | `/sr/igraci` | `/sr/treninzi` | `/sr/treneri` | `/sr/vodici` |
+| Russian | `/ru` | `/ru/igroki` | `/ru/trenirovki` | `/ru/trenery` | `/ru/rukovodstva` |
 
 Each language has localized page content, metadata, structured data, FAQ
 content, store badges, and search-engine language alternatives.
@@ -60,7 +60,7 @@ tests/          Server-rendering checks
 
 ## Rendering and SEO
 
-The home, player, coach, guide library and five article pages in all three languages (27 pages) are statically generated during
+The home, player, lesson, coach, guide library and five article pages in all three languages (30 pages) are statically generated during
 `next build`. Search engines receive complete HTML without invoking a server
 function on every page view. The project also includes localized metadata,
 canonical and `hreflang` links, JSON-LD, Open Graph data, `robots.txt`, and a
@@ -75,12 +75,14 @@ Five concise guides use original iOS screenshots and a shared server-rendered la
 - Managing coaching availability and requests (`/manage-tennis-coaching`).
 
 The library groups articles by audience and describes the same links in CollectionPage/ItemList JSON-LD.
-The player page links to the first four guides; the coach page links to the fifth.
-Each guide links to its relevant feature, the other guides, and the app download.
+Players links to finding a partner, Lessons to choosing a coach and booking a lesson,
+and For coaches links to scheduling inside the availability section. Articles link
+back to their feature and the library. The beginner guide leads to choosing a
+coach, then booking a lesson. Every article includes an app download link.
 Localized routes are defined in `app/audience-paths.ts`; translations live in
 `app/i18n/tennis-guides-*.ts`, and screenshot mappings in `app/tennis-guides.ts`.
-Language switching keeps visitors on the same topic. Existing feature cards and
-gallery dialogs remain intact; the full guides are not duplicated on audience pages.
+Language switching keeps visitors on the same topic. Player availability, privacy and news
+screens appear inside feature dialogs instead of a separate gallery.
 Each guide renders JSON-LD for its article and the two visible breadcrumbs.
 The structured data uses the same localized titles, descriptions, screenshots,
 and paths as the site. Tests check all fifteen guides in the initial HTML.
@@ -110,10 +112,10 @@ production Measurement ID is `G-L434P285VX`; it can be overridden with:
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-L434P285VX
 ```
 
-After consent, the site tracks page views, audience/feature/gallery/guide selections
+After consent, the site tracks page views, audience/feature/guide selections
 (`select_content`), and clicks to the smart link or a store (`app_download_click`).
 Page and click events include the canonical path, `locale`, `site_page` (including
-the guide ID), and `content_group` (home, players, coaches or guides). Only the origin of
+the guide ID), and `content_group` (home, players, training, coaches or guides). Only the origin of
 the referring site is passed; query strings and fragments are omitted.
 
 In the matching GA4 property, mark `app_download_click` as a key event. Register

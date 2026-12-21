@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { getPagePath } from "../audience-paths";
+import { guideLinkProps } from "../guide-links";
 import { getContent, type Locale } from "../i18n";
-import { audienceContent } from "../i18n/audience-content";
 import { tennisGuidesContent } from "../i18n/tennis-guides";
 import { tennectOrganization } from "../seo";
 import { absoluteUrl } from "../site-url";
-import { guideTopics, type GuideId } from "../tennis-guides";
+import { guideTopics, nextGuide, type GuideId } from "../tennis-guides";
 import { heroImageProps, type phoneScreen } from "../showcase-media";
 import { FinalDownload } from "./FinalDownload";
-import { GuideCards } from "./GuideCards";
+import { GoogleAnalytics } from "./GoogleAnalytics";
 import { PhoneFrame } from "./PhoneFrame";
 import { DownloadLink, SiteChrome } from "./SiteChrome";
 import { StructuredData } from "./StructuredData";
@@ -33,11 +33,12 @@ function GuideScreen({ screen, alt, caption, preload = false, id }: {
 }
 
 export function TennisGuide({ locale, guide }: { locale: Locale; guide: GuideId }) {
-  const { common, guides } = tennisGuidesContent[locale];
+  const { common, guides, library } = tennisGuidesContent[locale];
   const copy = guides[guide];
   const topic = guideTopics[guide];
-  const parent = getPagePath(locale, topic.audience);
-  const parentLabel = audienceContent[locale].pages[topic.audience].label;
+  const parent = getPagePath(locale, "guides");
+  const parentLabel = library.nav;
+  const next = nextGuide[guide];
   const { htmlLang, nav: { download } } = getContent(locale);
   const url = absoluteUrl(getPagePath(locale, guide));
   const article = {
@@ -81,6 +82,7 @@ export function TennisGuide({ locale, guide }: { locale: Locale; guide: GuideId 
               <a className={styles.textLink} href="#training-steps">{common.explore} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
+          <GoogleAnalytics lang={htmlLang} />
           <div className={styles.heroVisual}>
             <GuideScreen screen={topic.hero} {...copy.hero} preload />
           </div>
@@ -97,7 +99,7 @@ export function TennisGuide({ locale, guide }: { locale: Locale; guide: GuideId 
               ))}
             </ol>
             <p className={styles.requestNote}>{copy.note}</p>
-            <a className={styles.featureLink} href={`${parent}#${topic.feature}`} data-guide-feature-link>
+            <a className={styles.featureLink} href={`${getPagePath(locale, topic.audience)}#${topic.feature}`} data-guide-feature-link>
               {copy.featureLink} <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -132,7 +134,15 @@ export function TennisGuide({ locale, guide }: { locale: Locale; guide: GuideId 
             ))}
           </div>
         </section>
-        <GuideCards locale={locale} exclude={guide} />
+        <nav className={styles.more} aria-label={library.nav}>
+          <a href={parent} className={styles.textLink}><span aria-hidden="true">←</span> {common.all}</a>
+          {next && (
+            <a className={styles.next} {...guideLinkProps(locale, next, "next_guide")}>
+              <span>{common.related}</span>
+              <strong>{guides[next].title} <span aria-hidden="true">→</span></strong>
+            </a>
+          )}
+        </nav>
       </article>
       <FinalDownload locale={locale} copy={{ ...copy.cta, kicker: common.downloadKicker, button: download }} />
     </SiteChrome>

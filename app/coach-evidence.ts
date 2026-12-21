@@ -1,11 +1,9 @@
 import type { CoachGuideSection } from "./coach-guide-sections";
 
 export const coachCaptures = {
-  pricing: "/media/tennect-ios-coach-pricing.webp",
-  levels: "/media/tennect-ios-coach-levels.webp",
-  formats: "/media/tennect-ios-coach-formats.webp",
-  locations: "/media/tennect-ios-coach-locations.webp",
-  certificates: "/media/tennect-ios-coach-certificates.webp",
+  "public-overview": "/media/tennect-ios-coach-public-overview.webp",
+  "public-details": "/media/tennect-ios-coach-public-details.webp",
+  "public-slots": "/media/tennect-ios-coach-public-slots.webp",
   schedule: "/media/tennect-coach-schedule-v2.webp",
   workdays: "/media/tennect-ios-coach-workdays.webp",
   periods: "/media/tennect-ios-coach-periods.webp",
@@ -22,7 +20,7 @@ export const coachCaptures = {
 export type CoachCaptureId = keyof typeof coachCaptures;
 
 export const coachEvidenceSections = {
-  profile: ["pricing", "levels", "formats", "locations", "certificates"],
+  profile: ["public-overview", "public-details", "public-slots"],
   availability: ["schedule", "workdays", "periods"],
   bookings: ["requests", "invite", "manual"],
   statistics: ["stats", "demand"],

@@ -33,12 +33,22 @@ function getPageCopy(locale: Locale, page: SitePage) {
   return audienceContent[locale].pages[page].metadata;
 }
 
+export const shareSize = { width: 1200, height: 630 };
+
+export function getShareImage(locale: Locale, page: SitePage) {
+  const alt = page === "home"
+    ? audienceContent[locale].home.title
+    : getPageCopy(locale, page).title.replace(/ \| Tennect$/, "");
+  return { url: `/share/${locale}/${page}.png`, ...shareSize, alt };
+}
+
 export function buildPageMetadata(locale: Locale, page: SitePage = "home"): Metadata {
   const content = getContent(locale);
   const metadata = getPageCopy(locale, page);
   const socialTitle = page === "home" ? content.metadata.ogTitle : metadata.title;
   const socialDescription = page === "home" ? content.metadata.ogDescription : metadata.description;
   const pathname = getPagePath(locale, page);
+  const image = getShareImage(locale, page);
   const alternateLocale = Object.entries(openGraphLocales)
     .filter(([key]) => key !== locale)
     .map(([, value]) => value);
@@ -62,20 +72,13 @@ export function buildPageMetadata(locale: Locale, page: SitePage = "home"): Meta
       locale: openGraphLocales[locale],
       alternateLocale,
       url: pathname,
-      images: [
-        {
-          url: "/og.png",
-          width: 1731,
-          height: 909,
-          alt: content.metadata.ogAlt,
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description: socialDescription,
-      images: ["/og.png"],
+      images: [image],
     },
   };
 }

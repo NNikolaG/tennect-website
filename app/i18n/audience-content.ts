@@ -1,10 +1,12 @@
 import type { Locale } from "./types";
+import type { Audience } from "../audience-paths";
 import { enAudience } from "./audience-en";
 import { ruAudience } from "./audience-ru";
 import { srAudience } from "./audience-sr";
 
 type AudiencePageContent = {
   label: string;
+  choice: string;
   invitation: string;
   title: string | readonly [string, string, string];
   lead: string;
@@ -15,16 +17,15 @@ type AudiencePageContent = {
 };
 
 export type AudienceContent = {
+  skip: string;
+  playerSearchAlt: string;
   home: {
     title: string;
     lead: string;
     community: string;
     about: { label: string; title: string; mission: string; copy: string };
   };
-  pages: {
-    players: AudiencePageContent;
-    coaches: AudiencePageContent;
-  };
+  pages: Record<Audience, AudiencePageContent>;
 };
 
 export const audienceContent: Record<Locale, AudienceContent> = {

@@ -1,10 +1,14 @@
 import type { Audience } from "./audience-paths";
 import { coachCaptures } from "./coach-evidence";
-import { phoneScreen, playerAvailabilityScreen, searchScreen } from "./showcase-media";
+import { coachAsPlayer, phoneScreen, playerAvailabilityScreen, searchScreen } from "./showcase-media";
 
 export const guideIds = ["startTennis", "findPartner", "findCoach", "firstLesson", "coachSchedule"] as const;
 export type GuideId = (typeof guideIds)[number];
 export const featuredGuide: GuideId = "startTennis";
+export const nextGuide: Partial<Record<GuideId, GuideId>> = {
+  startTennis: "findCoach",
+  findCoach: "firstLesson",
+};
 
 export function isGuideId(page: string): page is GuideId {
   return guideIds.some((id) => id === page);
@@ -12,7 +16,7 @@ export function isGuideId(page: string): page is GuideId {
 
 export const guideTopics = {
   startTennis: {
-    audience: "players", tone: "forest", feature: "feature-coaches",
+    audience: "training", tone: "forest", feature: "feature-coaches",
     hero: searchScreen("coaches"),
     screens: [searchScreen("players")],
   },
@@ -22,19 +26,19 @@ export const guideTopics = {
     screens: [phoneScreen("/media/tennect-gallery-match-ios.webp")],
   },
   findCoach: {
-    audience: "players", tone: "cream", feature: "feature-coaches",
-    hero: searchScreen("coaches"),
-    screens: [playerAvailabilityScreen],
+    audience: "training", tone: "cream", feature: "feature-profile",
+    hero: coachAsPlayer.overview,
+    screens: [coachAsPlayer.details],
   },
   firstLesson: {
-    audience: "players", tone: "clay", feature: "feature-coaches",
-    hero: searchScreen("coaches"),
+    audience: "training", tone: "clay", feature: "feature-request",
+    hero: coachAsPlayer.slots,
     screens: [playerAvailabilityScreen],
   },
   coachSchedule: {
     audience: "coaches", tone: "forest", feature: "coach-availability",
     hero: phoneScreen(coachCaptures.schedule),
-    screens: [coachCaptures.workdays, coachCaptures.periods, coachCaptures.requests].map(phoneScreen),
+    screens: [coachCaptures.workdays, coachCaptures.periods, coachCaptures.requests].map(image => phoneScreen(image)),
   },
 } as const;
 

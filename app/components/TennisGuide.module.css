@@ -22,7 +22,7 @@
   margin: 0;
   text-wrap: balance;
 }
-.hero h1 { font-size: clamp(2.6rem, 5.3vw, 6.25rem); text-transform: uppercase; }
+.hero h1 { overflow-wrap: anywhere; font-size: clamp(2.6rem, 5.3vw, 6.25rem); text-transform: uppercase; }
 .hero :global(.section-kicker) { color: var(--ink); }
 .guide[data-tone="cream"] .hero { background: var(--cream); }
 .guide[data-tone="clay"] .hero { background: var(--clay); color: var(--paper); }
@@ -107,11 +107,28 @@
 .libraryIntro a:hover { background: var(--lime); }
 .libraryIntro a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 .library { margin: 0 24px 64px; scroll-margin-top: 24px; }
-.library[data-audience="coaches"] { margin-top: 64px; }
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 var(--guide-space) clamp(38px, 6vw, 80px);
+}
+.next {
+  display: grid;
+  gap: 6px;
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 20px 26px;
+  max-width: 44rem;
+}
+.next > span { font-size: .75rem; font-weight: 800; text-transform: uppercase; color: var(--clay-dark); }
+.next strong { font-family: var(--font-display), sans-serif; font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.18; }
+.next:hover { background: var(--lime); }
 .library h2 { font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 28px; text-transform: uppercase; }
-.cards { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .library[data-count="1"] .cards { grid-template-columns: minmax(0, 1fr); }
-.library[data-count="4"]:not([data-catalog]) .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .guideCard { display: flex; flex-direction: column; border-radius: 24px; background: var(--cream); padding: clamp(24px, 3vw, 42px); }
 .guideCard[data-tone="lime"] { background: var(--lime); }
 .guideCard[data-tone="clay"] { background: var(--clay); color: var(--paper); }
@@ -145,13 +162,13 @@
 }
 .guideCard[data-featured] .readLink span { font-size: 1.2rem; line-height: 1; }
 .guideCard[data-featured] .cardCopy > p:not(.cardKicker) { font-size: clamp(1rem, 1.25vw, 1.2rem); margin: 20px 0 8px; max-width: 48ch; }
-.library[data-catalog][data-audience="coaches"] .guideCard {
+.library[data-catalog][data-count="1"] .guideCard {
   isolation: isolate;
   overflow: hidden;
   padding-right: 40%;
   position: relative;
 }
-.coachScreen {
+.cardScreen {
   position: absolute;
   right: 9%;
   top: 12%;
@@ -160,13 +177,12 @@
   z-index: -1;
 }
 .library[data-catalog][data-audience="coaches"] .readLink { color: var(--lime); }
-@media (min-width: 1200px) {
-  .library[data-count="4"]:not([data-catalog]) .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .library[data-count="4"]:not([data-catalog]) .guideCard { padding: clamp(22px, 2vw, 36px); }
-}
+
 @media (max-width: 800px) {
   .hero { grid-template-columns: minmax(0, 1fr); margin-inline: 10px; border-radius: 26px; }
+  .hero :global(.analytics-consent) { margin: 0; width: 100%; }
   .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+  .more { align-items: stretch; flex-direction: column-reverse; }
   .heroVisual { padding: 20px 0 8px; }
   .heroVisual::before { height: 380px; width: 380px; }
   .steps, .faq { grid-template-columns: minmax(0, 1fr); }
@@ -174,14 +190,14 @@
   .library { margin-inline: 14px; }
   .libraryIntro { padding: 12px 18px 24px; }
   .libraryIntro a { font-size: .8rem; gap: 8px; padding-inline: 14px; }
-  .cards, .library[data-count="4"]:not([data-catalog]) .cards, .guideCard[data-featured] {
+  .cards, .guideCard[data-featured] {
     grid-template-columns: minmax(0, 1fr);
   }
   .guideCard[data-featured] .cardCopy { padding: 28px 24px; }
   .guideCard[data-featured] h3 { font-size: clamp(2rem, 7vw, 3.5rem); }
   .cover { aspect-ratio: 16/10; height: auto; object-position: center 30%; }
-  .library[data-catalog][data-audience="coaches"] .guideCard { padding: 26px 24px 0; }
-  .coachScreen { align-self: center; margin: 24px 0 -210px; position: relative; right: auto; top: auto; transform: none; width: 200px; }
+  .library[data-catalog][data-count="1"] .guideCard { padding: 26px 24px 0; }
+  .cardScreen { align-self: center; margin: 24px 0 -210px; position: relative; right: auto; top: auto; transform: none; width: 200px; }
 }
 @media (max-width: 600px) {
   .screen { max-width: 230px; }

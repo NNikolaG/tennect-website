@@ -1,17 +1,4 @@
-import type { FeatureContent, SiteContent } from "./types";
-
-const coachDiscovery = {
-  eyebrow: "Coach search",
-  title: "Find a coach and request a lesson",
-  copy: "Find coaches near you, compare individual and group lesson prices, and request an available time.",
-  alt: "Coaches tab in Tennect search with coach profiles and lesson prices",
-  action: "Explore coach search",
-  details: [
-    "Filter by location, budget, teaching level, lesson format and language.",
-    "Open a coach’s profile to check their experience, lesson prices and training locations.",
-    "If the coach has shared available times, choose one and send a training request.",
-  ],
-} satisfies FeatureContent;
+import type { SiteContent } from "./types";
 
 export const en: SiteContent = {
   htmlLang: "en",
@@ -29,15 +16,13 @@ export const en: SiteContent = {
     legalNav: "Legal and contact links",
     backToTop: "Back to top",
     closeFeature: "Close feature details",
-    nextSlide: "Next instruction",
-    previousSlide: "Previous instruction",
+    nextSlide: "Next slide",
+    previousSlide: "Previous slide",
     slide: "Slide",
     slideOf: "of",
   },
   nav: {
     features: "Features",
-    howItWorks: "How it works",
-    insideApp: "Inside the app",
     faq: "FAQ",
     download: "Download Tennect",
     menu: "Menu",
@@ -56,10 +41,16 @@ export const en: SiteContent = {
       "Tennect player profile with availability schedule and preferred court surfaces",
   },
   intro: {
-    kicker: "Tennis, connected.",
-    title: "Everything you need to get on court.",
-    copy:
-      "Tennect turns the scattered parts of amateur tennis into one clear experience—from finding a hitting partner to confirming the final score.",
+    players: {
+      kicker: "Players",
+      title: "From first invite to final score.",
+      copy: "Who’s free for a hit this weekend? See how to find a tennis partner, choose who can see your availability and check your ranking after a match.",
+    },
+    training: {
+      kicker: "Tennis lessons",
+      title: "Which coach suits you?",
+      copy: "Just starting out? Look for someone who teaches beginners. If you already play, think about the shot you want to improve before comparing coaches and lesson times.",
+    },
   },
   community: {
     kicker: "Tennect is already on court",
@@ -90,158 +81,131 @@ export const en: SiteContent = {
   },
   features: {
     players: {
-      eyebrow: "Player finder",
-      title: "Find tennis players near you",
-      copy:
-        "Search by city, skill level, preferred surface and availability. Discover the right tennis partner without endless group chats.",
-      alt: "Players tab in Tennect search with player profiles and skill levels",
-      action: "Explore player finder",
+      eyebrow: "Player search",
+      title: "Find a tennis partner",
+      copy: "Look for nearby players at your level. Compare schedules and decide who can see when you’re free to play.",
+      alt: "Tennect player search results showing each player’s city and playing level",
       details: [
-        "Filter nearby players by city, distance, level, preferred surface and availability.",
-        "Review tennis profiles and compare the details that matter before sending a request.",
-        "Connect directly with a compatible player and move from search to a real match.",
+        "Open Search, select Players and set your location and level.",
+        "Want to play on clay or on a particular day? Add a surface or date filter.",
+        "Check a player’s profile for times you both have free, if they share their availability.",
       ],
     },
-    coaches: coachDiscovery,
     courts: {
-      eyebrow: "Court discovery",
-      title: "Explore nearby tennis courts",
-      copy:
-        "See courts on a map, check ratings, opening hours and contact details, then choose where your next match happens.",
-      alt: "Courts tab in Tennect search with nearby courts and map access",
-      action: "Explore court discovery",
+      eyebrow: "Tennis courts",
+      title: "Choose where to play",
+      copy: "Find a court on the map that works for both of you. Check ratings, opening hours and club contact details.",
+      alt: "Nearby courts with distances, ratings and a shortcut to the map",
       details: [
-        "Browse nearby courts in a clear list or explore them visually on the map.",
-        "Check ratings, opening hours, address and contact information in one place.",
-        "Save useful courts and open their location when it is time to play.",
+        "Select Courts in Search and open the map.",
+        "Check the court address and any listed opening hours.",
+        "Book directly with the club. Save favourite courts in Tennect for next time.",
       ],
     },
     match: {
       eyebrow: "Match day",
-      title: "Schedule, play and score",
-      copy:
-        "Send a match or training request, confirm the time and court, keep score and build a complete history of your tennis.",
-      alt: "Tennect News post: Ethan Collins beat Ana Petrović 6–3, 6–4.",
-      action: "Explore match day",
+      title: "Plan a match and keep score",
+      copy: "Suggest a time and court. Once your opponent accepts, keep score as you play and save the final result.",
+      alt: "Match preview with two players, start time, court surface and a pending request",
       details: [
-        "Send match or training requests with a suggested time, court and format.",
-        "Keep both players aligned with clear confirmations and match details.",
-        "Record the score, verify the result and build your statistics and match history.",
+        "Send a match request from the player’s profile with a suggested time and court.",
+        "Check the match preview. A pending request means the match isn’t confirmed yet.",
+        "After the last point, confirm the result and review the match in your history.",
+      ],
+    },
+    progress: {
+      eyebrow: "Rankings and news",
+      title: "Track your progress",
+      copy: "See where you stand among players at your level. Follow matches and community posts in the news feed.",
+      alt: "Tennect leaderboard showing your current position and the My Level filter",
+      details: [
+        "Open Ranking to see your position and the total number of players.",
+        "Switch between city, country and global rankings.",
+        "Turn on My Level to compare yourself with players at your level.",
+      ],
+    },
+    coaches: {
+      eyebrow: "Coach search",
+      title: "Find a coach nearby",
+      copy: "Narrow your search by city, playing level, language and budget. Compare lesson prices in the results.",
+      alt: "The Coaches tab in Tennect search with locations and lesson prices",
+      details: [
+        "From your player account, open Search and choose Coaches.",
+        "Set your location and playing level. Add a language or price range if needed.",
+        "Open the profiles of coaches who match your search.",
+      ],
+    },
+    profile: {
+      eyebrow: "Coach profile",
+      title: "Get to know your coach",
+      copy: "Check their experience, qualifications and training locations. See which playing levels they teach.",
+      alt: "Tennect coach profile with experience, languages, training locations and certifications",
+      details: [
+        "See whether the coach works with beginners or more experienced players.",
+        "Review their listed certifications and the languages they teach in.",
+        "Find their court on the map and check whether they travel to other locations.",
+      ],
+    },
+    formats: {
+      eyebrow: "Lesson types",
+      title: "One-to-one or in a group?",
+      copy: "A private lesson gives you time to focus on your serve. To practise with others, look for group lessons or hitting sessions.",
+      alt: "A coach’s training options: individual lessons, group lessons and sparring",
+      details: [
+        "Check the coach’s profile to see which formats they offer.",
+        "Compare prices and check whether the court fee is included.",
+        "For a group lesson, add the other players to your request.",
+      ],
+    },
+    request: {
+      eyebrow: "Request and confirmation",
+      title: "Request a lesson",
+      copy: "Pick an available time and tell the coach what you want to work on. Your lesson is booked once the coach accepts.",
+      alt: "Available days, time slots and courts on the coach’s profile",
+      details: [
+        "Open the coach’s schedule and pick an available day and time.",
+        "Choose a lesson type and court, check the price and tap Send Request.",
+        "Check the schedule for the coach’s reply. Sending a request doesn’t reserve a court.",
       ],
     },
   },
-  steps: {
-    kicker: "From “want to play” to match point",
-    title: "Three steps. One better tennis routine.",
-    items: [
-      {
-        title: "Build your tennis profile",
-        copy:
-          "Add your level, city, availability and favourite court surfaces.",
-      },
-      {
-        title: "Find the right player and court",
-        copy:
-          "Search nearby players, compare preferences and choose a local court.",
-      },
-      {
-        title: "Play, score and improve",
-        copy:
-          "Confirm the match, record the score and turn every game into useful progress.",
-      },
-    ],
-  },
-  gallery: {
-    kicker: "Inside Tennect",
-    title: "One app for your whole tennis life.",
-    swipe: "Swipe to explore the experience →",
-    items: {
-      availability: {
-        label: "Set availability",
-        alt: "Tennect player profile with the Play availability calendar and request settings",
-        action: "Explore availability",
-        copy:
-          "Show other players when you can play and choose when they can send you a request.",
-        details: [
-          "Choose the days and times when you are usually available for tennis.",
-          "Set whether other players can send requests outside your preferred times.",
-          "Update your availability whenever your weekly routine changes.",
-        ],
-        walkthrough: {
-          title: "Choose a date and time",
-          alt: "Tennect daily availability editor with time periods, weekly repetition and weather forecast",
-          details: [
-            "Tap any date in the availability calendar to open the daily availability screen.",
-            "Tap Morning, Afternoon or Evening to mark the periods when you are available to play.",
-            "Turn on Repeat weekly for any selected period you want to repeat every week.",
-            "Check the weather forecast for the selected date and period before planning your game.",
-          ],
-          privacy: {
-            title: "Choose who sees your availability",
-            alt: "Tennect privacy settings with Everyone, Connections and Private visibility options",
-            details: [
-              "Open Privacy Settings to control who can see your tennis availability.",
-              "Choose Everyone when you want all players to see when you are available.",
-              "Choose Connections so only players you are connected with can see it.",
-              "Choose Private when you do not want anyone else to see your availability.",
-            ],
-            options: ["Everyone", "Connections", "Private"],
-          },
-        },
-      },
-      matches: {
-        label: "Manage matches",
-        alt: "Tennect match preview with player profiles, time, court surface and pending status",
-        action: "Explore match management",
-        copy:
-          "Check who you’re playing, where to meet and whether the match is confirmed.",
-        details: [
-          "See the opponent, date, time, court and match status at a glance.",
-          "Respond to new requests and follow upcoming confirmed matches.",
-          "Return to completed matches when you want to review your tennis history.",
-        ],
-      },
-      courts: {
-        label: "Discover courts",
-        alt: "Search results for tennis courts in Tennect",
-        action: "Explore court search",
-        copy:
-          "Save your favourite courts so you can find them quickly when planning your next match.",
-        details: [
-          "Search nearby courts and compare useful information in a clear list.",
-          "Check ratings, opening hours, contact details and location.",
-          "Save favourites so reliable courts are easy to find again.",
-        ],
-      },
-      coaches: {
-        ...coachDiscovery,
-        label: "Find a coach",
-        copy: "Check each coach’s experience, certifications and the playing levels they teach.",
-      },
-      ranking: {
-        label: "Climb rankings",
-        alt: "Global tennis player rankings in Tennect",
-        action: "Explore rankings",
-        copy:
-          "See where you stand and follow your progress across city, country and global rankings.",
-        details: [
-          "Switch between city, country and global ranking views.",
-          "Track your current position, level and ranking progress.",
-          "Let verified match results build a clearer picture of your improvement.",
-        ],
-      },
-      news: {
-        label: "Follow tennis news",
-        alt: "Tennis news and community match feed in Tennect",
-        action: "Explore tennis news",
-        copy:
-          "Stay connected to tennis through relevant news and activity from the Tennect community.",
-        details: [
-          "Browse tennis stories without leaving your everyday playing app.",
-          "Follow updates connected to players, matches and the wider community.",
-          "Move naturally between reading, connecting and organising your next game.",
-        ],
-      },
+  featureSlides: {
+    availability: {
+      title: "Set your availability",
+      alt: "Player profile with a weekly calendar of available times",
+      details: [
+        "Open the play availability calendar on your profile.",
+        "Choose a day when you’re free for a match.",
+        "Decide whether to allow requests outside the times you’ve selected.",
+      ],
+    },
+    edit: {
+      title: "Choose a time of day",
+      alt: "Morning, afternoon and evening availability with weekly repeat options",
+      details: [
+        "Select morning, afternoon or evening for your chosen date.",
+        "Turn on weekly repeats for your regular playing times.",
+        "Playing outdoors? Check the forecast for that time.",
+      ],
+    },
+    privacy: {
+      title: "Who sees when you’re free?",
+      alt: "Tennect privacy settings with three options for sharing your availability",
+      options: ["Everyone", "Connections", "Private"],
+      details: [
+        "Everyone: all players can see your availability.",
+        "Connections: only players you’ve connected with can see it.",
+        "Private: only you can see your available times.",
+      ],
+    },
+    news: {
+      title: "Follow tennis news",
+      alt: "Match preview in the news feed showing players, start time and court surface",
+      details: [
+        "In News, choose Matches to see previews and results.",
+        "Check who’s playing, where and on which surface.",
+        "Open Posts for photos and tips from the community.",
+      ],
     },
   },
   seo: {
@@ -264,66 +228,79 @@ export const en: SiteContent = {
     ask: "Ask us anything",
     items: [
       {
+        page: "players",
         question: "How can I find tennis players near me?",
         answer:
           "Tennect lets you search for players by location, playing level, preferred court surface and availability, making it easier to find a compatible tennis partner nearby.",
       },
       {
+        page: "training",
         question: "How do I find a coach and request a lesson?",
         answer:
           "Choose Coaches in Search. Open a coach’s profile to see their lesson formats, rates, locations and availability. Pick an open slot and send a request. The lesson is confirmed when the coach accepts it.",
       },
       {
+        page: "players",
         question: "Can I use Tennect to find tennis courts?",
         answer:
           "Yes. Search nearby tennis courts in a list or on a map, view ratings and opening hours, save favourites and open the court’s contact or location details.",
       },
       {
+        page: "players",
         question: "Can I organise and score a tennis match in the app?",
         answer:
           "Yes. Tennect supports match and training requests, scheduling, confirmation, live scoring, result verification, match history and performance statistics.",
       },
       {
+        page: "coaches",
         question: "How do I create a coach profile?",
         answer:
           "Choose the coach role when you sign up, or add a coach profile in the settings of your existing account. Your profile can show your experience, certifications, lesson formats, courts and rates. You can keep a player profile on the same account.",
       },
       {
+        page: "coaches",
         question: "How do I set my availability and respond to lesson requests?",
         answer:
           "In Schedule, set your working days, time windows, courts and slot length. When a player requests a slot, it appears in your notifications and schedule, where you can confirm or decline it.",
       },
       {
+        page: "coaches",
         question: "Can I schedule a lesson for someone who doesn’t use Tennect?",
         answer:
           "Yes. Enter their name and add the lesson to your schedule manually. They don’t need an account. You can send an in-app invitation to players who already use Tennect.",
       },
       {
+        page: "home",
         question: "Is Tennect only for advanced players?",
         answer:
           "No. If you’re just starting, you can find a coach for your first lessons. If you already play, filters help you find a partner at a suitable level.",
       },
       {
+        page: "home",
         question: "Which languages does Tennect support?",
         answer:
           "This website is currently available in English, Serbian and Russian, while the Tennect app includes 23 interface languages.",
       },
       {
+        page: "home",
         question: "Is Tennect free?",
         answer:
           "Tennect is free to download. You can create a profile, find players and look up courts. The app shows what’s included in Tennect Pro for players and Coach Pro for coaches, along with pricing and subscription terms before you buy.",
       },
       {
+        page: "home",
         question: "Does Tennect book a tennis court?",
         answer:
           "Not directly. Tennect helps you discover courts and check their location, ratings, opening hours and contact details. Court bookings are currently arranged directly with the club or court operator.",
       },
       {
+        page: "players",
         question: "How is a player’s level determined?",
         answer:
           "Your starting level is based on a short self-assessment during registration. It then changes automatically through recorded matches and training sessions. The more consistently you play and log your activity, the sooner the system can recognise and reflect your progress.",
       },
       {
+        page: "home",
         question: "Which devices support Tennect?",
         answer:
           "Tennect is available for iPhone and requires iOS 18.6 or later. It is also available for Android devices through Google Play.",
@@ -350,7 +327,6 @@ export const en: SiteContent = {
     ogTitle: "Tennect — For tennis players and coaches",
     ogDescription:
       "Find a partner or court, arrange a lesson, or bring your coaching to more players.",
-    ogAlt: "Tennect — Your next tennis match starts here",
   },
   schema: {
     description:

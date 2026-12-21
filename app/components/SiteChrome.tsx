@@ -83,6 +83,7 @@ export function SiteChrome({ children, locale, page }: {
 
   return (
     <div lang={content.htmlLang}>
+      <a href="#top" className={styles.skip}>{audience.skip}</a>
       <header className={`site-header ${styles.header}`}>
         <Brand href={home} label={content.aria.home} />
         <nav className="desktop-nav" aria-label={content.aria.primaryNav}>
@@ -90,7 +91,7 @@ export function SiteChrome({ children, locale, page }: {
           {homeSectionLinks}
         </nav>
         <div className="header-tools">
-          <details className="language-switcher">
+          <details className="language-switcher" name="site-menu">
             <summary aria-label={content.aria.selectLanguage}>
               <span>{content.localeLabel}</span>
               <b aria-hidden="true" />
@@ -114,7 +115,7 @@ export function SiteChrome({ children, locale, page }: {
               {content.nav.download}
             </DownloadLink>
           </div>
-          <details className="mobile-menu">
+          <details className="mobile-menu" name="site-menu">
             <summary aria-label={content.aria.openNav}>{content.nav.menu}</summary>
             <nav aria-label={content.aria.mobileNav}>
               {sectionLinks}

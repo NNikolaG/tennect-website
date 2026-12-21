@@ -6,7 +6,7 @@ type MediaCopy = CoachGuideCopy["media"];
 type MediaKey = "forehand" | keyof MediaCopy["clips"];
 
 const clipKeys = ["service", "footwork"] as const;
-const gallerySizes = "(max-width: 650px) 90vw, 30vw";
+const gallerySizes = "(max-width: 800px) 45vw, 30vw";
 
 function MediaPhoto({ media, sizes, alt }: { media: MediaKey; sizes: string; alt: string }) {
   return <Image src={`/media/coach-demo-${media}.webp`} width={960} height={720} sizes={sizes} alt={alt} />;
@@ -34,19 +34,19 @@ function StaticVideoControls() {
   );
 }
 
-export function CoachNewsExample({ copy }: { copy: MediaCopy }) {
+function CoachNewsExample({ copy }: { copy: MediaCopy }) {
   return (
     <article data-coach-news-demo className={styles.news} aria-labelledby="coach-news-demo-title">
+      <MediaPhoto media="forehand" sizes="(max-width: 800px) 90vw, 38vw" alt={copy.photoAlt} />
       <div className={styles.newsCopy}>
         <p className={styles.newsLabel}>{copy.news.label}</p>
         <div className={styles.author}>
           <span className={styles.avatar} aria-hidden="true">MR</span>
           <strong>Mila R.</strong>
         </div>
-        <h4 id="coach-news-demo-title">{copy.news.title}</h4>
+        <h5 id="coach-news-demo-title">{copy.news.title}</h5>
         <p>{copy.news.copy}</p>
       </div>
-      <MediaPhoto media="forehand" sizes="(max-width: 800px) 90vw, 38vw" alt={copy.photo.copy} />
     </article>
   );
 }
@@ -56,12 +56,7 @@ export function CoachMediaSamples({ copy }: { copy: MediaCopy }) {
     <section className={styles.samples} aria-labelledby="coach-media-samples-title">
       <h4 id="coach-media-samples-title">{copy.galleryTitle}</h4>
       <div className={styles.sampleGrid}>
-        <figure className={styles.sample}>
-          <MediaPhoto media="forehand" sizes={gallerySizes} alt={copy.photo.copy} />
-          <figcaption>
-            <h5>{copy.photo.title}</h5>
-          </figcaption>
-        </figure>
+        <CoachNewsExample copy={copy} />
         {clipKeys.map((key) => (
           <figure className={styles.sample} key={key}>
             <div className={styles.videoStill} data-coach-video-preview={key}>

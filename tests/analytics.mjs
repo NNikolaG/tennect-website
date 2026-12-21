@@ -8,15 +8,16 @@ export function registerAnalyticsTests(htmlFor) {
   test("attributes clicks to stable page and audience IDs even outside the guide article", async () => {
     for (const [path, page, audience] of [
       ["/", "home", "home"],
+      ["/sr/treninzi", "training", "training"],
       ["/ru/igroki", "players", "players"],
       ["/sr/treneri", "coaches", "coaches"],
       ["/guides", "guides", "guides"],
       ["/sr/vodici", "guides", "guides"],
       ["/ru/rukovodstva", "guides", "guides"],
-      ["/start-tennis-as-an-adult", "startTennis", "players"],
+      ["/start-tennis-as-an-adult", "startTennis", "training"],
       ["/find-tennis-partner", "findPartner", "players"],
-      ["/sr/pronadji-teniskog-trenera", "findCoach", "players"],
-      ["/ru/zapis-na-pervuyu-trenirovku", "firstLesson", "players"],
+      ["/sr/pronadji-teniskog-trenera", "findCoach", "training"],
+      ["/ru/zapis-na-pervuyu-trenirovku", "firstLesson", "training"],
       ["/manage-tennis-coaching", "coachSchedule", "coaches"],
     ]) {
       const html = withoutScripts(await htmlFor(path));
@@ -35,10 +36,10 @@ export function registerAnalyticsTests(htmlFor) {
     const source = await readFile(new URL("../app/analytics.ts", import.meta.url), "utf8");
     const js = ts.transpile(source, { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
     const { analyticsPage, analyticsClick } = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
-    const data = { analyticsPage: "firstLesson", analyticsAudience: "players" };
+    const data = { analyticsPage: "firstLesson", analyticsAudience: "training" };
     const page = analyticsPage("ru", data, "https://example.org/ru/guide?q=private#fragment", "https://www.google.com/search?q=private");
     assert.deepEqual(page, {
-      locale: "ru", site_page: "firstLesson", content_group: "players",
+      locale: "ru", site_page: "firstLesson", content_group: "training",
       page_location: "https://example.org/ru/guide", page_referrer: "https://www.google.com",
     });
     const link = { analyticsStore: "smart_link", analyticsPlacement: "header", analyticsUserId: "private" };

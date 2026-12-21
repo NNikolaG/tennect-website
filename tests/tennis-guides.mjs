@@ -3,19 +3,10 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { assertSmartDownloads } from "./download-links.mjs";
 import { escapeHtml, readJsonLd, withoutScripts } from "./html.mjs";
+import { locales } from "./audience-pages.mjs";
 
-const locales = [
-  { code: "en", lang: "en", prefix: "", players: "/players", coaches: "/coaches", hub: "/guides", label: "Guides" },
-  { code: "sr", lang: "sr-Latn", prefix: "/sr", players: "/sr/igraci", coaches: "/sr/treneri", hub: "/sr/vodici", label: "Vodiči" },
-  { code: "ru", lang: "ru", prefix: "/ru", players: "/ru/igroki", coaches: "/ru/trenery", hub: "/ru/rukovodstva", label: "Руководства" },
-];
+const roles = ["players", "training", "coaches"];
 const topics = [
-  {
-    id: "startTennis", audience: "players", feature: "feature-coaches",
-    slugs: ["start-tennis-as-an-adult", "kako-poceti-igrati-tenis", "kak-nachat-igrat-v-tennis"],
-    titles: ["How to start playing tennis as an adult", "Kako početi da igraš tenis kao odrasla osoba", "Как начать играть в теннис во взрослом возрасте"],
-    screens: ["tennect-coaches-search-v2.webp", "tennect-players-search-v2.webp"],
-  },
   {
     id: "findPartner", audience: "players", feature: "feature-players",
     slugs: ["find-tennis-partner", "pronadji-partnera-za-tenis", "nayti-partnera-po-tennisu"],
@@ -23,16 +14,22 @@ const topics = [
     screens: ["tennect-players-search-v2.webp", "tennect-gallery-match-ios.webp"],
   },
   {
-    id: "findCoach", audience: "players", feature: "feature-coaches",
-    slugs: ["find-tennis-coach", "pronadji-teniskog-trenera", "nayti-tennisnogo-trenera"],
-    titles: ["How to choose a tennis coach", "Kako izabrati teniskog trenera", "Как выбрать тренера по теннису"],
-    screens: ["tennect-coaches-search-v2.webp", "tennect-gallery-availability-ios.webp"],
+    id: "startTennis", audience: "training", next: "findCoach", feature: "feature-coaches",
+    slugs: ["start-tennis-as-an-adult", "kako-poceti-igrati-tenis", "kak-nachat-igrat-v-tennis"],
+    titles: ["How to start playing tennis as an adult", "Kako početi da igraš tenis kao odrasla osoba", "Как начать играть в теннис во взрослом возрасте"],
+    screens: ["tennect-coaches-search-v2.webp", "tennect-players-search-v2.webp"],
   },
   {
-    id: "firstLesson", audience: "players", feature: "feature-coaches",
+    id: "findCoach", audience: "training", next: "firstLesson", feature: "feature-profile",
+    slugs: ["find-tennis-coach", "pronadji-teniskog-trenera", "nayti-tennisnogo-trenera"],
+    titles: ["How to choose a tennis coach", "Kako izabrati teniskog trenera", "Как выбрать тренера по теннису"],
+    screens: ["tennect-ios-coach-public-overview.webp", "tennect-ios-coach-public-details.webp"],
+  },
+  {
+    id: "firstLesson", audience: "training", feature: "feature-request",
     slugs: ["book-first-tennis-lesson", "zakazi-prvi-teniski-trening", "zapis-na-pervuyu-trenirovku"],
     titles: ["How to book your first tennis lesson with Tennect", "Kako zakazati prvi trening preko Tennecta", "Как записаться на первую тренировку через Tennect"],
-    screens: ["tennect-coaches-search-v2.webp", "tennect-gallery-availability-ios.webp"],
+    screens: ["tennect-ios-coach-public-slots.webp", "tennect-gallery-availability-ios.webp"],
   },
   {
     id: "coachSchedule", audience: "coaches", feature: "coach-availability",
@@ -108,7 +105,7 @@ function assertGuideSchemas(schemas, html, topic, locale, origin, path) {
 
   const trail = schemaFor(schemas, "BreadcrumbList", path).itemListElement;
   assert.equal(trail.length, 2);
-  const parent = locale[topic.audience];
+  const parent = locale.hub;
   const labels = html.match(/<ol><li><a href="([^"]+)">([^<]+)<\/a><\/li><li aria-current="page">([^<]+)<\/li><\/ol>/);
   assert.equal(labels?.[1], parent, `${path}: visible breadcrumb parent`);
   for (const [i, item] of trail.entries()) {
@@ -125,8 +122,8 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
       const source = await htmlFor(locale.hub);
       const html = withoutScripts(source);
       assertLocalizedRoute(html, index, origin);
-      assert.match(html, /<img\b(?=[^>]*coach-demo-forehand\.webp)[^>]*loading="eager"/);
-      for (const audience of ["players", "coaches"]) {
+      assert.match(html, /<img\b(?=[^>]*coach-demo-forehand\.webp)[^>]*loading="lazy"/);
+      for (const audience of roles) {
         assert.equal(count(html, new RegExp(` id="${audience}"`, "g")), 1);
       }
       const links = [...html.matchAll(/<a\b[^>]*data-guide-link="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
@@ -167,24 +164,32 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
         const parent = locale[topic.audience];
         assert.ok(html.includes(`href="${parent}#${topic.feature}" data-guide-feature-link`));
         assert.ok((await htmlFor(parent)).includes(`id="${topic.feature}"`), "feature target exists");
-        const related = html.match(/<section[^>]*data-guide-library[^>]*>(.*?)<\/section>/s)?.[1];
-        assert.ok(related);
-        assert.equal(count(related, /data-guide-link=/g), topics.length - 1);
-        assert.ok(!related.includes(`data-guide-link="${topic.id}"`), "no self-link in related guides");
-        for (const other of topics.filter((item) => item.id !== topic.id)) {
-          assert.ok(related.includes(`href="${route(other, index)}"`));
+        const next = topics.find(other => other.id === topic.next);
+        assert.equal(count(html, /data-guide-link=/g), next ? 1 : 0, "at most one editorial next step");
+        if (next) {
+          assert.ok(html.includes(`href="${route(next, index)}" data-guide-link="${next.id}"`));
         }
+        const article = html.match(/<article\b[^>]+data-tennis-guide=[^>]*>(.*?)<\/article>/s)?.[1];
+        assert.equal(count(article, new RegExp(`href="${locale.hub}"`, "g")), 2, "breadcrumb and all guides return to hub");
       });
     }
 
     test(`links the guide collection from the correct audiences in ${locale.code}`, async () => {
-      for (const audience of ["players", "coaches"]) {
+      for (const audience of roles) {
         const html = withoutScripts(await htmlFor(locale[audience]));
-        const library = html.match(/<section[^>]*data-guide-library[^>]*>(.*?)<\/section>/s)?.[1];
-        assert.ok(library);
         const expected = topics.filter((topic) => topic.audience === audience);
-        assert.equal(count(library, /data-guide-link=/g), expected.length);
-        for (const topic of expected) assert.ok(library.includes(`href="${route(topic, index)}"`));
+        if (audience === "training") {
+          const intro = html.match(/<section class="intro"[^>]*>(.*?)<\/section>/s)?.[1];
+          const beginner = route(topics.find(topic => topic.id === "startTennis"), index);
+          assert.ok(intro?.includes(`href="${beginner}"`));
+          assert.equal(count(html, /data-guide-link="startTennis"/g), 1);
+          assert.match(intro, /data-analytics-placement="training_intro"/);
+        }
+        assert.equal(count(html, /data-guide-link=/g), expected.length);
+        for (const topic of expected) assert.ok(html.includes(`href="${route(topic, index)}"`));
+        if (audience === "coaches") {
+          assert.match(html, /id="coach-availability"[^>]*>(?:(?!<\/section>).)*data-guide-link="coachSchedule"/s);
+        }
         assert.doesNotMatch(html, /data-tennis-guide=|id="training-steps"/, "parent pages link to, not duplicate, full guides");
       }
       const descriptions = await Promise.all(topics.map(async (topic) => {
@@ -197,7 +202,7 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
 
   test("keeps guide metadata off home and audience pages", async () => {
     for (const locale of locales) {
-      for (const path of [locale.prefix || "/", locale.players, locale.coaches]) {
+      for (const path of [locale.prefix || "/", locale.players, locale.training, locale.coaches]) {
         const source = await htmlFor(path);
         assertNavigation(withoutScripts(source), locale);
         const schemas = readJsonLd(source);
@@ -223,9 +228,9 @@ export function registerTennisGuideTests({ htmlFor, render, origin }) {
   test("statically publishes all localized guide pages and indexes", async () => {
     const manifest = JSON.parse(await readFile(new URL("../.next/prerender-manifest.json", import.meta.url), "utf8"));
     const sitemap = await (await render("/sitemap.xml")).text();
-    assert.equal(count(sitemap, /<loc>/g), locales.length * (4 + topics.length));
+    assert.equal(count(sitemap, /<loc>/g), locales.length * (2 + roles.length + topics.length));
     for (const [index, locale] of locales.entries()) {
-      for (const path of [locale.hub, ...topics.map(topic => route(topic, index))]) {
+      for (const path of [locale.hub, locale.training, ...topics.map(topic => route(topic, index))]) {
         assert.ok(manifest.routes[path], `${path} is pre-rendered`);
         assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`));
       }

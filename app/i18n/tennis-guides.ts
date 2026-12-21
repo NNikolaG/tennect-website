@@ -30,9 +30,10 @@ export type TennisGuidesContent = {
     photoAlt: string;
   };
   common: {
-    title: string; players: string; coaches: string; read: string; explore: string;
+    title: string; players: string; training: string; coaches: string; read: string; explore: string;
     breadcrumb: string; steps: string; faq: string; related: string; downloadKicker: string;
-    screenNav: string;
+    all: string; screenNav: string;
+    beginnerLink: string;
   };
   guides: Record<GuideId, TennisGuideCopy>;
 };

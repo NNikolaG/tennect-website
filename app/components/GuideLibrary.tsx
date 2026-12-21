@@ -5,6 +5,7 @@ import { absoluteUrl } from "../site-url";
 import { guidesFor } from "../tennis-guides";
 import { FinalDownload } from "./FinalDownload";
 import { GuideCards } from "./GuideCards";
+import { GoogleAnalytics } from "./GoogleAnalytics";
 import { SiteChrome } from "./SiteChrome";
 import { StructuredData } from "./StructuredData";
 import styles from "./TennisGuide.module.css";
@@ -40,6 +41,7 @@ export function GuideLibrary({ locale }: { locale: Locale }) {
           ))}
         </nav>
       </header>
+      <GoogleAnalytics lang={htmlLang} />
       {audiences.map((audience) => (
         <GuideCards key={audience} locale={locale} audience={audience} catalog />
       ))}

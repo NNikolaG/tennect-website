@@ -5,9 +5,7 @@ import { createServer } from "node:net";
 import test, { after, before } from "node:test";
 import { fileURLToPath } from "node:url";
 import { registerAnalyticsTests } from "./analytics.mjs";
-import { assertSmartDownloads } from "./download-links.mjs";
-import { registerGalleryDescriptionTests } from "./gallery-descriptions.mjs";
-import { readJsonLd } from "./html.mjs";
+import { audiencePaths, registerAudienceTests } from "./audience-pages.mjs";
 import { registerPageDeliveryTests } from "./page-delivery.mjs";
 import { registerTennisGuideTests } from "./tennis-guides.mjs";
 
@@ -114,8 +112,6 @@ test("renders the English Tennect landing page", async () => {
   assert.doesNotMatch(html, /class="hero-side/);
   assert.match(html, /Download Tennect/);
   assert.match(html, /Download Tennect on Google Play/);
-  assert.match(html, /href="\/players"[^>]*data-role="players"/);
-  assert.match(html, /href="\/coaches"[^>]*data-role="coaches"/);
   assert.match(html, /Is Tennect free\?/);
   assert.match(html, /Requires iOS 18\.6|requires iOS 18\.6/);
   assert.match(html, /https:\/\/apple\.co\/3RAyuwX/);
@@ -138,7 +134,7 @@ test("renders Serbian and Russian localized routes", async () => {
     /<title>Aplikacija za tenis: igrači, treneri i tereni \| Tennect<\/title>/,
   );
   assert.match(serbian, /Pronađi igrače, trenere i terene u blizini/);
-  assert.match(serbian, /Kako da pronađem partnera za tenis u blizini\?/);
+  assert.doesNotMatch(serbian, /Kako da pronađem partnera za tenis u blizini\?/);
   assert.match(serbian, /Teniska zajednica na jednom mestu/);
   assert.doesNotMatch(serbian, /teniski turnir|online zakazivanje terena/i);
   assert.match(
@@ -166,21 +162,6 @@ test("renders Serbian and Russian localized routes", async () => {
     russian,
     /https:\/\/animated-basbousa-5f9c2c\.netlify\.app/,
   );
-});
-
-test("answers player and coach questions in every localized FAQ", async () => {
-  const variants = [
-    ["/", "For players and coaches.", "How do I find a coach and request a lesson?", "How do I create a coach profile?", "How do I set my availability and respond to lesson requests?"],
-    ["/sr", "Za igrače i trenere.", "Kako da pronađem trenera i zatražim trening?", "Kako da napravim profil trenera?", "Kako kao trener podešavam termine i odgovaram na zahteve?"],
-    ["/ru", "Для игроков и тренеров.", "Как найти тренера и записаться на тренировку?", "Как создать профиль тренера?", "Как настроить расписание и отвечать на заявки?"],
-  ];
-  for (const [path, heading, ...questions] of variants) {
-    const html = await htmlFor(path);
-    const faq = html.match(/<section class="faq" id="faq">(.*?)<\/section>/s)?.[1];
-    const structured = readJsonLd(html).find((schema) => schema["@type"] === "FAQPage");
-    assert.ok(faq?.includes(`<h2>${heading}</h2>`) && faq.includes("Coach Pro"), path);
-    for (const question of questions) assert.ok(faq.includes(question) && structured?.mainEntity.some((entry) => entry.name === question), path);
-  }
 });
 
 test("publishes only live features in global structured data", async () => {
@@ -249,10 +230,6 @@ test("serves static robots and localized sitemap metadata", async () => {
   assert.match(sitemap, /hreflang="x-default"/);
 });
 
-const audiencePaths = [
-  "/players", "/coaches", "/sr/igraci", "/sr/treneri", "/ru/igroki", "/ru/trenery",
-];
-
 test("pre-renders every public SEO route", async () => {
   const manifest = JSON.parse(
     await readFile(
@@ -266,53 +243,72 @@ test("pre-renders every public SEO route", async () => {
   }
 
   assert.equal((await render("/en")).status, 404);
-  assert.equal((await render("/sr/trenery")).status, 404);
+  for (const path of ["/sr/trenery", "/sr/tennis-lessons", "/ru/treninzi"]) {
+    assert.equal((await render(path)).status, 404);
+  }
 });
 
-test("preserves the chosen audience when navigating or switching language", async () => {
-  const [players, coaches, russian, english] = await Promise.all([
+test("distinguishes finding a coach from managing a coaching practice", async () => {
+  const [players, lessons, coaches, russian, english] = await Promise.all([
     htmlFor("/sr/igraci"),
+    htmlFor("/sr/treninzi"),
     htmlFor("/sr/treneri"),
     htmlFor("/ru/trenery"),
     htmlFor("/coaches"),
   ]);
 
   assert.match(players, /Više vremena na terenu\./);
-  assert.match(players, /Pronađi trenera i zatraži termin/);
+  assert.match(players, /Kako da pronađem partnera za tenis u blizini\?/);
+  assert.doesNotMatch(players, /data-feature="coaches"|id="coach-statistics"/);
+  assert.match(lessons, /Pronađi trenera\. Unapredi svoju igru\./);
+  assert.match(lessons, /Kako da pronađem trenera i zatražim trening\?/);
+  assert.doesNotMatch(lessons, /id="coach-statistics"|Kako da napravim profil trenera\?/);
+  assert.match(coaches, /Kako da napravim profil trenera\?/);
+  assert.match(coaches, /Kako kao trener podešavam termine i odgovaram na zahteve\?/);
   assert.match(coaches, /<h1 id="hero-title">Poveži se sa igračima\. Omogući im lako zakazivanje treninga\.<\/h1>/);
   assert.match(english, /<h1 id="hero-title"[^>]*><span>Connect with Players\. <\/span><span>Let Them Book Training <\/span><span>Sessions with You\.<\/span><\/h1>/);
   assert.match(russian, /<h1 id="hero-title">Общайтесь с игроками\. Упростите для них запись на тренировки\.<\/h1>/);
   assert.match(coaches, /Tri načina da zakažeš trening/);
   assert.match(russian, /Откройте удобное время для записи/);
   assert.ok(coaches.includes("Tvoj trenerski dan na Tennectu.") && russian.includes("Рабочий день тренера в приложении Tennect."));
-  assert.match(coaches, /href="\/sr\/treneri" aria-current="page"/);
-  assert.match(coaches, /href="\/coaches" hrefLang="en"/i);
-  assert.match(coaches, /href="\/ru\/trenery" hrefLang="ru"/i);
-  assert.match(players, /href="\/ru\/igroki" hrefLang="ru"/i);
-  assert.match(coaches, /tennect-coach-profile-v2\.webp/);
   assert.match(coaches, /tennect-ios-coach-workdays\.webp/);
   assert.match(coaches, /tennect-coach-requests-v2\.webp/);
-  for (const path of audiencePaths) {
-    const html = await htmlFor(path);
-    assert.ok(html.includes(`rel="canonical" href="${expectedSiteOrigin}${path}"`));
-    assertSmartDownloads(html, 3);
-  }
 });
 
 test("renders the localized coach guide without sample data panels", async () => {
   const variants = [
-    ["/coaches", "Certifications", "without the app", "News → Posts", "From the court"],
-    ["/sr/treneri", "Sertifikati", "bez aplikacije", "Vesti → Objave", "Sa terena"],
-    ["/ru/trenery", "Сертификаты", "без приложения", "Новости → Публикации", "На корте"],
+    ["/coaches", "Certifications", "without the app", "News → Posts", "From the court", "Previous slide", "Next slide"],
+    ["/sr/treneri", "Sertifikati", "bez aplikacije", "Vesti → Objave", "Sa terena", "Prethodni slajd", "Sledeći slajd"],
+    ["/ru/trenery", "Сертификаты", "без приложения", "Новости → Публикации", "На корте", "Предыдущий слайд", "Следующий слайд"],
   ];
   const sections = ["profile", "availability", "bookings", "statistics", "media"];
-  for (const [path, certificates, manual, posts, gallery] of variants) {
+  const publicProfile = ["public-overview", "public-details", "public-slots"];
+  for (const [path, certificates, manual, posts, gallery, prevSlide, nextSlide] of variants) {
     const html = await htmlFor(path);
+    const profile = html.match(/<section id="coach-profile"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert.ok(profile, path);
+    assert.deepEqual([...profile.matchAll(/data-coach-capture="([^"]+)"/g)].map(m => m[1]), publicProfile);
+    for (const id of publicProfile) {
+      assert.ok(profile.includes(`href="/media/tennect-ios-coach-${id}.webp"`), path);
+    }
+    assert.doesNotMatch(profile, /tennect-ios-coach-(?:pricing|levels|formats|locations|certificates)\.webp|Editing your profile|Uređivanje profila|Редактирование профиля/);
     let previous = -1;
     for (const section of sections) {
       assert.ok(html.includes(`href="#coach-${section}"`), `${path} ${section} link`);
       const current = html.indexOf(`<section id="coach-${section}"`);
       assert.ok(current > previous, `${path} ${section} order`);
+      const chapter = html.slice(current, html.indexOf("</section>", current));
+      const links = [...chapter.matchAll(/<li[^>]*data-coach-capture="[^"]+">\s*(<a\b[^>]*>)/g)];
+      assert.equal(links.length, section === "statistics" ? 2 : 3, `${path} ${section} links`);
+      for (const [, link] of links) {
+        assert.match(link, /href="\/media\/tennect-[^"]+\.webp"/);
+        assert.match(link, /aria-haspopup="dialog"/);
+        assert.doesNotMatch(link, /target=/);
+      }
+      assert.match(chapter, /role="status"[^>]*aria-live="polite"/);
+      for (const label of [prevSlide, nextSlide]) {
+        assert.ok(chapter.includes(`aria-label="${label}"`), `${path} ${section} ${label}`);
+      }
       previous = current;
     }
     for (const snippet of [certificates, manual, posts, "Coach Pro", "30, 60", "tennect-coach-requests-v2.webp"]) {
@@ -333,11 +329,11 @@ test("renders the localized coach guide without sample data panels", async () =>
       assert.ok(mediaSection.includes(`coach-demo-${key}.webp`), `${path} ${key} image`);
     }
   }
-  const captures = ["pricing", "levels", "formats", "locations", "certificates",
+  const captures = [...publicProfile,
     "schedule", "workdays", "periods", "requests", "invite", "manual", "stats", "demand", "media-photos", "media-videos", "news"];
   const coaches = await htmlFor("/sr/treneri");
   assert.deepEqual([...coaches.matchAll(/data-coach-capture="([^"]+)"/g)].map((match) => match[1]), captures);
-  assert.equal((coaches.match(/data-phone-model="iphone"/g) ?? []).length, 17);
+  assert.equal((coaches.match(/data-phone-model="iphone"/g) ?? []).length, captures.length + 1);
   await Promise.all(captures.map(async (id) => {
     const path = ["requests", "schedule"].includes(id) ? `/media/tennect-coach-${id}-v2.webp` : `/media/tennect-ios-coach-${id}.webp`;
     const response = await render(path);
@@ -352,31 +348,6 @@ test("renders the localized coach guide without sample data panels", async () =>
   }));
   for (const key of ["service", "footwork"]) {
     assert.equal((await render(`/media/coach-demo-${key}.mp4`)).status, 404);
-  }
-  const players = await htmlFor("/sr/igraci");
-  assert.doesNotMatch(players, /id="coach-statistics"/);
-  assert.equal((players.match(/data-phone-model="iphone"/g) ?? []).length, 11);
-});
-
-test("links to the localized Tennect mission from the home and audience navigation", async () => {
-  const variants = [
-    ["/", "/players", "/coaches", "Players", "Coaches", "About us", "The tennis community in one place.", "Our mission"],
-    ["/sr", "/sr/igraci", "/sr/treneri", "Igrači", "Treneri", "O nama", "Teniska zajednica na jednom mestu.", "Naša misija"],
-    ["/ru", "/ru/igroki", "/ru/trenery", "Игроки", "Тренеры", "О нас", "Теннисное сообщество в одном месте.", "Наша миссия"],
-  ];
-  for (const [home, players, coaches, playersLabel, coachesLabel, about, title, mission] of variants) {
-    const [homepage, coachPage] = await Promise.all([htmlFor(home), htmlFor(coaches)]);
-    const desktop = homepage.match(/<nav class="desktop-nav"[^>]*>(.*?)<\/nav>/)?.[1];
-    const mobile = homepage.match(/<details class="mobile-menu">.*?<nav[^>]*>(.*?)<\/nav>/)?.[1];
-    for (const nav of [desktop, mobile]) {
-      assert.ok(nav?.includes(`href="${players}">${playersLabel}</a>`), home);
-      assert.ok(nav?.includes(`href="${coaches}">${coachesLabel}</a>`), home);
-      assert.ok(nav?.includes(`href="#about">${about}</a>`), home);
-    }
-    assert.ok(coachPage.includes(`href="${home}#about">${about}</a>`));
-    assert.match(homepage, /<section id="about"[^>]*aria-labelledby="about-title"/);
-    assert.ok(homepage.includes(`<h2 id="about-title">${title}</h2>`));
-    assert.ok(homepage.includes(`<h3>${mission}</h3>`));
   }
 });
 
@@ -396,81 +367,9 @@ test("keeps required public assets in the repository", async () => {
   ]);
 });
 
-test("shows current iOS screens and coach discovery on every player page", async () => {
-  const versions = [
-    ["/players", /Find a coach and request a lesson/],
-    ["/sr/igraci", /Pronađi trenera i zatraži termin/],
-    ["/ru/igroki", /Найдите тренера и отправьте заявку/],
-  ];
-  const screens = {
-    players: "tennect-players-search-v2.webp",
-    coaches: "tennect-coaches-search-v2.webp",
-    courts: "tennect-courts-search-v2.webp",
-    match: "tennect-match-post-v2-ios.webp",
-  };
-
-  await Promise.all(versions.map(async ([pathname, coachTitle]) => {
-    const html = await htmlFor(pathname);
-    const grid = html.match(/<section class="feature-grid"[^>]*>(.*?)<\/section>/s)?.[1];
-    assert.ok(grid, pathname);
-    const ids = [...grid.matchAll(/data-feature="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(ids, Object.keys(screens));
-    assert.match(grid, coachTitle);
-    for (const [id, name] of Object.entries(screens)) {
-      const card = grid.match(new RegExp(`data-feature="${id}">(.+?)</article>`, "s"))?.[1];
-      assert.ok(card?.includes(name), `${pathname}: missing ${name}`);
-      assert.match(card, /aria-haspopup="dialog"/);
-      assert.match(card, /data-phone-model="iphone"/);
-    }
-    assert.equal((html.match(/class="feature-grid"/g) ?? []).length, 1);
-  }));
-
-  await Promise.all(Object.values(screens).map(async (name) => {
-    const response = await render(`/media/${name}`);
-    assert.equal(response.status, 200);
-    assert.equal(response.headers.get("content-type"), "image/webp");
-  }));
-});
-
-test("shows the refreshed gallery and a localized coach-search card", async () => {
-  const screens = {
-    availability: ["tennect-gallery-availability-ios.webp", "gallery_01"],
-    matches: ["tennect-gallery-match-ios.webp", "gallery_02"],
-    courts: ["tennect-courts-search-v2.webp", "gallery_03"],
-    coaches: ["tennect-coaches-search-v2.webp", "gallery_coach_search"],
-    ranking: ["tennect-gallery-ranking-ios.webp", "gallery_04"],
-    news: ["tennect-gallery-news-ios.webp", "gallery_05"],
-  };
-  const variants = [
-    ["/players", "Find a coach"],
-    ["/sr/igraci", "Pronađi trenera"],
-    ["/ru/igroki", "Найдите тренера"],
-  ];
-  for (const [path, label] of variants) {
-    const html = await htmlFor(path);
-    const gallery = html.match(/<section class="app-gallery"[^>]*>(.*?)<\/section>/s)?.[1];
-    assert.ok(gallery, path);
-    assert.deepEqual(
-      [...gallery.matchAll(/data-gallery-item="([^"]+)"/g)].map((match) => match[1]),
-      Object.keys(screens),
-    );
-    assert.ok(gallery.includes(`<span class="gallery-item-title">${label}</span>`));
-    for (const [id, [name, analyticsId]] of Object.entries(screens)) {
-      const item = gallery.match(new RegExp(`data-gallery-item="${id}">(.+?)</figure>`, "s"))?.[1];
-      assert.ok(item?.includes(name), `${path}: ${name}`);
-      assert.ok(item.includes(`data-analytics-content-id="${analyticsId}"`));
-    }
-  }
-  await Promise.all(Object.values(screens).map(async ([name]) => {
-    const response = await render(`/media/${name}`);
-    assert.equal(response.status, 200);
-    assert.equal(response.headers.get("content-type"), "image/webp");
-  }));
-});
-
 registerAnalyticsTests(htmlFor);
 registerPageDeliveryTests({ htmlFor, render });
-registerGalleryDescriptionTests(htmlFor);
+registerAudienceTests({ htmlFor, render, origin: expectedSiteOrigin });
 registerTennisGuideTests({ htmlFor, render, origin: expectedSiteOrigin });
 
 test("supports carousel controls, keyboard navigation and touch swipes", async () => {
@@ -493,28 +392,15 @@ test("supports carousel controls, keyboard navigation and touch swipes", async (
   assert.match(navigationRule, /left:\s*50%/);
 });
 
-test("renders analytics markers for feature and download interactions", async () => {
-  const [html, players] = await Promise.all([htmlFor("/"), htmlFor("/players")]);
+test("renders analytics markers for download interactions", async () => {
+  const html = await htmlFor("/");
   const analyticsSource = await readFile(
     new URL("app/components/GoogleAnalytics.tsx", projectRoot),
     "utf8",
   );
 
-  assert.equal(
-    (players.match(/data-analytics-event="select_content"/g) ?? []).length,
-    10 + (players.match(/data-guide-link=/g) ?? []).length, // Four features, six gallery cards and each guide.
-  );
-  for (const id of ["feature_01", "feature_02", "feature_03", "feature_coach_search"]) {
-    assert.ok(players.includes(`data-analytics-content-id="${id}"`));
-  }
-  assert.equal((html.match(/data-analytics-content-type="audience"/g) ?? []).length, 2);
-  assert.equal(
-    (html.match(/data-analytics-event="app_download_click"/g) ?? []).length,
-    4,
-  );
+  assert.equal((html.match(/data-analytics-event="app_download_click"/g) ?? []).length, 5);
   assert.match(html, /data-analytics-store="google_play"/);
-  assertSmartDownloads(html, 2);
-  for (const path of ["/sr", "/ru"]) assertSmartDownloads(await htmlFor(path), 2);
   assert.match(
     html,
     /play\.google\.com\/store\/apps\/details\?id=com\.gappcode\.tennect/,

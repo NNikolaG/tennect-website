@@ -1,43 +1,26 @@
-import type {
-  CommunityCityId,
-} from "../community-locations";
-import type { ShowcaseFeatureId } from "../feature-showcase";
-import type { GalleryItemId } from "../gallery-showcase";
+import type { Audience } from "../audience-paths";
+import type { CommunityCityId } from "../community-locations";
+import type { DetailScreenId, ShowcaseAudience, ShowcaseFeatureId } from "../feature-showcase";
 import type { LiveProductFeatureId } from "../product-features";
 
 export const locales = ["en", "sr", "ru"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export type FeatureContent = {
-  eyebrow: string;
+export type FeatureSlide = {
   title: string;
-  copy: string;
   alt: string;
-  action: string;
   details: [string, string, string];
+  options?: [string, string, string];
 };
 
-export type GalleryContent = {
-  label: string;
-  alt: string;
-  action: string;
+type FeatureContent = FeatureSlide & {
+  eyebrow: string;
   copy: string;
-  details: [string, string, string];
-  walkthrough?: {
-    title: string;
-    alt: string;
-    details: [string, string, string, string];
-    privacy: {
-      title: string;
-      alt: string;
-      details: [string, string, string, string];
-      options: [string, string, string];
-    };
-  };
 };
 
 export type FaqContent = {
+  page: Audience | "home";
   question: string;
   answer: string;
 };
@@ -65,8 +48,6 @@ export type SiteContent = {
   };
   nav: {
     features: string;
-    howItWorks: string;
-    insideApp: string;
     faq: string;
     download: string;
     menu: string;
@@ -82,11 +63,11 @@ export type SiteContent = {
     notes: [string, string, string];
     imageAlt: string;
   };
-  intro: {
+  intro: Record<ShowcaseAudience, {
     kicker: string;
     title: string;
     copy: string;
-  };
+  }>;
   community: {
     kicker: string;
     title: string;
@@ -103,21 +84,7 @@ export type SiteContent = {
     openLabel: string;
   };
   features: Record<ShowcaseFeatureId, FeatureContent>;
-  steps: {
-    kicker: string;
-    title: string;
-    items: [
-      { title: string; copy: string },
-      { title: string; copy: string },
-      { title: string; copy: string },
-    ];
-  };
-  gallery: {
-    kicker: string;
-    title: string;
-    swipe: string;
-    items: Record<GalleryItemId, GalleryContent>;
-  };
+  featureSlides: Record<DetailScreenId, FeatureSlide>;
   seo: {
     kicker: string;
     title: string;
@@ -147,7 +114,6 @@ export type SiteContent = {
     description: string;
     ogTitle: string;
     ogDescription: string;
-    ogAlt: string;
   };
   schema: {
     description: string;

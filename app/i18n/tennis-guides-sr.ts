@@ -8,9 +8,10 @@ export const srTennisGuides = {
     photoAlt: "Igračica vežba forhend na šljaci dok trenerka prati udarac.",
   },
   common: {
-    title: "Kratki vodiči za više tenisa.", players: "Za igrače i početnike", coaches: "Za trenere",
+    beginnerLink: "Prvi put na teniskom terenu? Počni ovde",
+    title: "Vodiči", players: "Za igrače", training: "Za početnike i treninge", coaches: "Za trenere",
     read: "Pročitaj vodič", explore: "Pogledaj korake", breadcrumb: "Putanja stranice",
-    steps: "Korak po korak.", faq: "Dobro je da znaš.", related: "Pročitaj i ove vodiče.",
+    steps: "Korak po korak.", faq: "Dobro je da znaš.", related: "Sledeći vodič", all: "Svi vodiči",
     downloadKicker: "Sledeći korak je na terenu", screenNav: "Ekrani aplikacije",
   },
   guides: {
@@ -76,17 +77,17 @@ export const srTennisGuides = {
         { title: "Proveri da li vam se termini uklapaju", copy: "Pogledaj vreme koje je trener otvorio u kartici Termini. Izaberi trenera čija lokacija, format i raspored odgovaraju tvojoj rutini. Za sledeći korak otvori vodič za zakazivanje prvog treninga." },
       ],
       note: "Podaci na profilu predstavljaju ono što je trener naveo. Pri izboru sagledaj iskustvo, način rada i svoje ciljeve zajedno, a ne samo cenu ili naziv sertifikata.",
-      hero: { caption: "Pretraga → Treneri", alt: "Originalni Tennect iOS ekran pretrage trenera sa lokacijama i cenama individualnih i grupnih treninga" },
+      hero: { caption: "Profil trenera → Pregled", alt: "Trenerski profil sa iskustvom, cenama treninga, jezicima i lokacijom terena" },
       evidence: {
-        title: "Izabrani treneri pri ruci.",
-        copy: "Na svom profilu imaš odeljak Moji treneri. Kod trenera sa te liste, opcija Zakaži trening otvara njegove termine — ne potvrđuje trening automatski.",
-        screens: [{ caption: "Profil igrača → Moji treneri", alt: "Originalni Tennect iOS profil igrača sa odeljkom Moji treneri" }],
+        title: "Da li trener radi sa igračima tvog nivoa?",
+        copy: "Na profilu pogledaj koje nivoe trener navodi. Ako tek počinješ, proveri da li radi sa početnicima i da li nudi individualne ili grupne treninge.",
+        screens: [{ caption: "Profil trenera → Nivoi i vrste treninga", alt: "Sertifikati trenera, nivoi igrača i ponuđene vrste treninga" }],
       },
       faq: [
         { question: "Mogu li da pronađem trenera ako sam početnik?", answer: "Da. Izaberi svoj nivo u filterima i proveri sa kojim igračima trener radi. Pre treninga mu reci šta već znaš i šta želiš da naučiš." },
         { question: "Da li je dovoljno da gledam samo cenu?", answer: "Uporedi i format, lokaciju, jezike i iskustvo sa tvojim nivoom. Proveri da li je teren uključen kako bi razumeo ukupan dogovoreni trošak treninga." },
       ],
-      featureLink: "Pogledaj pretragu trenera",
+      featureLink: "Pogledaj šta piše na profilu trenera",
       cta: { title: "Pronađi trenera koji ti odgovara.", copy: "Preuzmi Tennect i uporedi trenere prema svojim ciljevima i rasporedu." },
     },
     firstLesson: {
@@ -96,12 +97,12 @@ export const srTennisGuides = {
       lead: "Već si izabrao trenera? Sledeći korak je zahtev za konkretan termin. Evo šta treba da proveriš pre slanja i kako znaš da je trening dogovoren.",
       steps: [
         { title: "Otvori profil izabranog trenera", copy: "Prijavi se i koristi aktivan profil igrača, ne prikaz trenera. U Pretrazi otvori Treneri, pronađi izabrani profil i proveri cenu, format i lokaciju treninga." },
-        { title: "Izaberi dan i slobodno vreme", copy: "Na profilu trenera otvori Termini. Izaberi dan i jedan od ponuđenih slobodnih termina. Ako nema odgovarajućeg vremena, proveri druge datume ili drugog trenera." },
+        { title: "Izaberi dan i slobodno vreme", copy: "Na profilu trenera otvori karticu Termini. Izaberi dan i jedan od ponuđenih slobodnih termina. Ako nema odgovarajućeg vremena, proveri druge datume ili drugog trenera." },
         { title: "Proveri detalje zahteva", copy: "Izaberi ponuđeni format i teren, ako ih ima više. Za grupni trening dodaj učesnike. Proveri cenu i da li ona uključuje teren; u napomeni možeš da napišeš cilj svog prvog treninga." },
         { title: "Pošalji zahtev i prati odgovor", copy: "Dodirni Pošalji zahtev. Status prati u kartici Termini na profilu trenera. Trening je potvrđen tek kada trener prihvati zahtev — slanje zahteva samo po sebi nije potvrda." },
       ],
       note: "Zahtev za trening nije automatska rezervacija terena niti naplata. Sačekaj potvrdu trenera i razjasni cenu i lokaciju pre dolaska.",
-      hero: { caption: "Pretraga → Treneri · otvori izabrani profil", alt: "Originalni Tennect iOS ekran pretrage iz kog igrač otvara profil trenera" },
+      hero: { caption: "Profil trenera → Termini", alt: "Kalendar sa slobodnim terminima i terenima koje igrač može da izabere" },
       evidence: {
         title: "Prečica do narednog treninga.",
         copy: "Ako je trener na tvojoj listi Moji treneri, na profilu dodirni Zakaži trening. Otvaraju se njegovi termini, gde biraš vreme i šalješ novi zahtev.",
@@ -111,7 +112,7 @@ export const srTennisGuides = {
         { question: "Da li je trening zakazan čim pošaljem zahtev?", answer: "Ne. Zahtev prvo čeka odgovor trenera. Planiraj dolazak tek kada je potvrđen i kada su vam jasni vreme, lokacija i uslovi." },
         { question: "Šta ako cena ili teren nisu navedeni?", answer: "Dogovori ih sa trenerom pre treninga. Nemoj pretpostaviti da je korišćenje terena uključeno u cenu samo zato što je teren prikazan uz termin." },
       ],
-      featureLink: "Pogledaj funkciju pronalaženja trenera",
+      featureLink: "Pogledaj kako se šalje zahtev za trening",
       cta: { title: "Napravi prvi korak ka treningu.", copy: "Preuzmi Tennect, izaberi trenera i pošalji zahtev za termin koji ti odgovara." },
     },
     coachSchedule: {

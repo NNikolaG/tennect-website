@@ -10,30 +10,19 @@ type Section = CopyBlock & { nav: string };
 
 export type CoachGuideCopy = {
   title: string;
-  intro: string;
   navLabel: string;
   evidence: {
     titles: Record<CoachGuideSection, string>;
     note: string;
     open: string;
+    close: string;
     captions: Record<CoachCaptureId, string>;
   };
-  profile: Section & {
-    fields: readonly CopyBlock[];
-  };
-  availability: Section & {
-    steps: readonly CopyBlock[];
-  };
-  bookings: Section & {
-    scenarios: readonly CopyBlock[];
-  };
-  statistics: Section & {
-    access: string;
-    details: readonly CopyBlock[];
-  };
+  availability: Section & { guideLink: string };
+  statistics: Section & { access: string };
   media: Section & {
     galleryTitle: string;
-    photo: CopyBlock;
+    photoAlt: string;
     clips: { service: string; footwork: string };
     news: CopyBlock & { label: string };
   };

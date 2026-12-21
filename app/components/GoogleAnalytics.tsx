@@ -25,21 +25,21 @@ declare global {
 const consentCopy = {
   en: {
     title: "Help us improve Tennect",
-    body: "With your permission, we use Google Analytics to understand visits and which features people explore. We do not send your Tennect account, profile, or message data to Analytics.",
+    body: "May we use Google Analytics to see which pages and features people visit?",
     accept: "Allow analytics",
     decline: "Decline",
     privacy: "Privacy policy",
   },
   sr: {
     title: "Pomozi nam da unapredimo Tennect",
-    body: "Uz tvoju dozvolu, Google Analytics koristimo da razumemo posete i koje funkcije korisnici istražuju. Analytics-u ne šaljemo podatke iz tvog Tennect naloga, profila ili poruka.",
+    body: "Da li možemo da koristimo Google Analytics da vidimo koje stranice i funkcije posećuješ?",
     accept: "Dozvoli analitiku",
     decline: "Odbij",
     privacy: "Politika privatnosti",
   },
   ru: {
     title: "Помогите нам улучшить Tennect",
-    body: "С вашего разрешения Google Analytics помогает нам понимать посещаемость и интерес к функциям. Мы не передаём в Analytics данные вашей учётной записи Tennect, профиля или сообщений.",
+    body: "Можно ли использовать Google Analytics, чтобы узнать, какие страницы и функции вы смотрите?",
     accept: "Разрешить аналитику",
     decline: "Отклонить",
     privacy: "Политика конфиденциальности",
@@ -201,11 +201,11 @@ export function GoogleAnalytics({ lang }: { lang: string }) {
           className="analytics-consent"
           aria-labelledby="analytics-consent-title"
         >
-          <h2 id="analytics-consent-title">{copy.title}</h2>
-          <p>{copy.body}</p>
-          <a href={privacyHref} target="_blank" rel="noreferrer">
-            {copy.privacy}
-          </a>
+          <h2 className="sr-only" id="analytics-consent-title">{copy.title}</h2>
+          <p>
+            {copy.body}{" "}
+            <a href={privacyHref} target="_blank" rel="noreferrer">{copy.privacy}</a>
+          </p>
           <div>
             <button type="button" onClick={() => saveChoice("denied")}>
               {copy.decline}
